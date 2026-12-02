@@ -1,5 +1,7 @@
 # youtube.com tools
 
+[![CI](https://github.com/hieudoanm/youtube.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/youtube.com/actions/workflows/ci.yaml)
+
 Browser extension for [youtube.com](https://youtube.com) — **YouTube
 Companion** hides Shorts everywhere and adds watch-page quick actions.
 

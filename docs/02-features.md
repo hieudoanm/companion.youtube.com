@@ -30,15 +30,24 @@
   (fallbacks: after `#player`, before `ytd-watch-metadata`, append to
   `ytd-watch-flexy`). It re-injects if YouTube re-renders the watch page.
 
-### Quick actions
+## Quick actions
 
-- **Not interested** — clicks the watch page's "More actions" button, waits
-  for `ytd-menu-popup-renderer`, clicks the item whose label contains
-  "not interested".
-- **Save to Watch Later** — clicks the "Save" button, then "Watch later" in
-  the opened menu.
+- **Not interested** — clicks the watch page's "More actions" button (or the
+  feed card's ⋯ "Action menu"), waits for `ytd-menu-popup-renderer`, clicks
+  the item whose label contains "not interested".
+- **Save to Watch Later** — clicks the "Save" button then "Watch later" on
+  watch pages; on feed cards it opens the ⋯ menu and clicks a direct
+  "Watch later" item or goes through "Save to playlist" → "Watch later".
 - Buttons disable while working; a status line reports success or a
   fallback hint pointing at the native ••• menu.
+
+## Feed quick actions
+
+- On `/`, `/feed`, and `/feed/*`, `injectFeedQuickActions()` inserts the
+  same shadow-DOM section above the first `ytd-rich-item-renderer` (fallback:
+  prepended into `ytd-browse #contents`). Up to 10 visible videos are listed,
+  each with its own Not interested / Save buttons scoped to that card's ⋯
+  menu; rows re-sync via the panel's `refresh()` as the feed lazy-loads.
 
 ## Popup
 

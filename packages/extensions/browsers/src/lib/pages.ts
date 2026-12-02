@@ -8,7 +8,7 @@ export const isYouTubeUrl = (url: string): boolean => {
   }
 };
 
-export type PageKind = 'shorts' | 'watch' | 'other';
+export type PageKind = 'shorts' | 'watch' | 'feed' | 'other';
 
 export const pageKind = (url: string): PageKind => {
   try {
@@ -18,6 +18,13 @@ export const pageKind = (url: string): PageKind => {
     }
     if (pathname === '/watch') {
       return 'watch';
+    }
+    if (
+      pathname === '/' ||
+      pathname === '/feed' ||
+      pathname.startsWith('/feed/')
+    ) {
+      return 'feed';
     }
     return 'other';
   } catch {

@@ -1,7 +1,8 @@
 # AGENTS.md — youtube.com
 
-Browser extension for YouTube — hides Shorts everywhere and adds watch-page
-quick actions (playlist-param cleanup, Not interested, Save to Watch Later).
+Browser extension for YouTube — hides Shorts everywhere and adds quick
+actions on watch pages and the feed (playlist-param cleanup, Not interested,
+Save to Watch Later).
 
 ## Structure
 

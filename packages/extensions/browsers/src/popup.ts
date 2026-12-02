@@ -18,6 +18,7 @@ const pageEl = document.getElementById('pageKind') as HTMLSpanElement;
 const PAGE_LABELS: Record<string, string> = {
   shorts: 'a Shorts page',
   watch: 'a watch page',
+  feed: 'the feed',
   other: 'YouTube',
 };
 

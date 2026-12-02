@@ -15,8 +15,10 @@ YouTube Companion browser extension. TypeScript, Manifest V3 (Chromium) + V2
 - `src/lib/shorts.ts` — `sweepShorts()`: hides feed items/shelves linking to
   `/shorts`, plus the full-page block notice on direct Shorts visits
 - `src/lib/watch.ts` — `injectQuickActions()` shadow-DOM section under the
-  watch-page player; `triggerNotInterested` / `triggerSaveToWatchLater` drive
-  YouTube's own menus
+  watch-page player and `injectFeedQuickActions()` per-video list on the
+  feed; `triggerNotInterested` / `triggerSaveToWatchLater` (watch page) and
+  `triggerCardNotInterested` / `triggerCardSaveToWatchLater` (feed cards)
+  drive YouTube's own menus
 - `src/lib/messages.ts` — `GET_STATE_ACTION`, `HIDE_SHORTS_KEY`,
   `WATCH_TOOLS_KEY`, `CompanionState` — shared by content script and popup
 - `src/utils/log.ts` — `createLogger(prefix)`; debug logs stripped in
@@ -52,8 +54,9 @@ make zip|xpi|crx      # package artifacts into download/
 - Injected UI renders inside a shadow root (`ytc-quick-actions`); keep all
   widget styling in the `STYLES` string — never rely on page CSS.
 - `lib/watch.ts` actions reuse YouTube's own UI ("More actions" → "Not
-  interested", "Save" → "Watch later") — do not call private APIs; degrade
-  to `false` + a status message when controls are absent.
+  interested", "Save" → "Watch later"; card ⋯ menu on the feed) — do not
+  call private APIs; degrade to `false` + a status message when controls
+  are absent.
 - `lib/pages.ts` stays DOM-free; `lib/shorts.ts`/`lib/watch.ts` take an
   injectable `Document`/`ParentNode` so tests can drive them with jsdom.
 - Message actions live in `lib/messages.ts` — never string-literal actions.

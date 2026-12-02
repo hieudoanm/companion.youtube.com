@@ -3,16 +3,17 @@
 [![CI](https://github.com/hieudoanm/youtube.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/youtube.com/actions/workflows/ci.yaml)
 
 Browser extension for [youtube.com](https://youtube.com) — **YouTube
-Companion** hides Shorts everywhere and adds watch-page quick actions.
+Companion** hides Shorts everywhere and adds quick actions on watch pages
+and the feed.
 
 ## What it does
 
 - **Hide Shorts** — removes Shorts shelves, rail items, and guide entries on
   every YouTube page; opening a `/shorts/` link shows a block notice instead.
-- **Watch page tools** — strips `?list=`/`?index=` playlist params from watch
-  URLs and injects a _Quick actions_ section under the player with
-  **Not interested** (drives YouTube's own feedback menu) and
-  **Save to Watch Later**.
+- **Quick actions** — strips `?list=`/`?index=` playlist params from watch
+  URLs and injects a _Quick actions_ section: under the player on watch
+  pages, and as a per-video list on the feed — **Not interested** (drives
+  YouTube's own feedback menu) and **Save to Watch Later**.
 - Everything runs locally in the content script — no accounts, no telemetry,
   no data leaving the browser.
 
@@ -39,8 +40,8 @@ pnpm --filter @youtube/landing dev      # landing site on :3000
 ```
 
 Load `packages/extensions/browsers/dist/v3` via `chrome://extensions` →
-Load unpacked, then open youtube.com — Shorts shelves disappear and watch
-pages get the Quick actions row.
+Load unpacked, then open youtube.com — Shorts shelves disappear, watch
+pages get the Quick actions row, and the feed gets a per-video list.
 
 ## Install scripts
 

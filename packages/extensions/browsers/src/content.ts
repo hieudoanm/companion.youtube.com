@@ -7,7 +7,7 @@ import {
 import type { CompanionState } from './lib/messages';
 import { isYouTubeUrl, pageKind, stripPlaylistParams } from './lib/pages';
 import { sweepShorts } from './lib/shorts';
-import { injectQuickActions } from './lib/watch';
+import { injectFeedQuickActions, injectQuickActions } from './lib/watch';
 import type { QuickActionsHandle } from './lib/watch';
 
 const log = createLogger('Content:');
@@ -31,6 +31,7 @@ interface FeatureState {
 
 let state: FeatureState = { hideShorts: true, watchTools: true };
 let quickActions: QuickActionsHandle | null = null;
+let quickActionsKind: 'watch' | 'feed' | null = null;
 let shortsNotice: HTMLElement | null = null;
 let observer: MutationObserver | null = null;
 let sweepTimer: ReturnType<typeof setTimeout> | null = null;
@@ -53,27 +54,41 @@ const scheduleSweep = (): void => {
   }, 250);
 };
 
+const wantedQuickActionsKind = (): 'watch' | 'feed' | null => {
+  if (!state.watchTools) return null;
+  const kind = pageKind(location.href);
+  return kind === 'watch' || kind === 'feed' ? kind : null;
+};
+
+const injectQuickActionsFor = (
+  kind: 'watch' | 'feed'
+): QuickActionsHandle | null =>
+  kind === 'watch'
+    ? injectQuickActions(document)
+    : injectFeedQuickActions(document);
+
 const maybeReinjectQuickActions = (): void => {
+  const wanted = wantedQuickActionsKind();
   if (
     quickActions &&
-    !quickActions.element.isConnected &&
-    pageKind(location.href) === 'watch' &&
-    state.watchTools
+    (quickActionsKind !== wanted || !quickActions.element.isConnected)
   ) {
+    quickActions.destroy();
     quickActions = null;
+    quickActionsKind = null;
   }
-  if (
-    !quickActions &&
-    pageKind(location.href) === 'watch' &&
-    state.watchTools
-  ) {
-    quickActions = injectQuickActions(document);
+  if (!quickActions && wanted) {
+    quickActions = injectQuickActionsFor(wanted);
+    quickActionsKind = quickActions ? wanted : null;
+  } else if (quickActions?.refresh) {
+    quickActions.refresh();
   }
 };
 
 const removeQuickActions = (): void => {
   quickActions?.destroy();
   quickActions = null;
+  quickActionsKind = null;
 };
 
 const removeShortsNotice = (): void => {
@@ -137,12 +152,8 @@ const applyForPage = (): void => {
         window.history.replaceState(null, '', cleaned);
         log.info('stripped playlist params from watch URL');
       }
-      if (!quickActions) {
-        quickActions = injectQuickActions(document);
-      }
-    } else {
-      removeQuickActions();
     }
+    maybeReinjectQuickActions();
   }
 
   if (state.hideShorts) sweepShorts();

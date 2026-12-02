@@ -1,4 +1,5 @@
 import { createLogger } from '../utils/log';
+import { HIDDEN_ATTR } from './shorts';
 
 const log = createLogger('Watch:');
 
@@ -41,6 +42,23 @@ const STYLES = `
     color: #606060;
     min-height: 0;
   }
+  .ytc-qa .feed { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .ytc-qa .feed .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .ytc-qa .feed .title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #0f0f0f;
+  }
+  .ytc-qa .feed button { padding: 5px 10px; font-size: 12px; }
+  .ytc-qa .feed .status { margin: 0; flex-basis: 100%; }
 `;
 
 const el = <K extends keyof HTMLElementTagNameMap>(
@@ -73,16 +91,28 @@ const waitForMenuItem = (
   doc: Document,
   text: string,
   timeoutMs = 2500
+): Promise<HTMLElement | null> => waitForMenuChoice(doc, [text], timeoutMs);
+
+/**
+ * Poll until the open menu popup contains an item matching one of
+ * `choices` (in priority order), or the deadline passes. Items may render
+ * staggered, so a non-empty popup without a match keeps polling.
+ */
+const waitForMenuChoice = (
+  doc: Document,
+  choices: string[],
+  timeoutMs = 2500
 ): Promise<HTMLElement | null> => {
   const deadline = Date.now() + timeoutMs;
   return new Promise((resolve) => {
     const tryFind = (): void => {
-      for (const item of doc.querySelectorAll<HTMLElement>(
-        MENU_ITEM_SELECTOR
-      )) {
-        if (norm(item.textContent).includes(text)) {
-          resolve(item);
-          return;
+      const items = doc.querySelectorAll<HTMLElement>(MENU_ITEM_SELECTOR);
+      for (const choice of choices) {
+        for (const item of items) {
+          if (norm(item.textContent).includes(choice)) {
+            resolve(item);
+            return;
+          }
         }
       }
       if (Date.now() >= deadline) {
@@ -106,12 +136,11 @@ const ACTION_BUTTON_SELECTOR = [
 ].join(', ');
 
 const findButtonByLabel = (
-  doc: Document,
+  root: ParentNode,
+  selector: string,
   match: (label: string) => boolean
 ): HTMLElement | null => {
-  for (const candidate of doc.querySelectorAll<HTMLElement>(
-    ACTION_BUTTON_SELECTOR
-  )) {
+  for (const candidate of root.querySelectorAll<HTMLElement>(selector)) {
     const label = norm(
       candidate.getAttribute('aria-label') ??
         candidate.getAttribute('title') ??
@@ -123,10 +152,14 @@ const findButtonByLabel = (
 };
 
 const findMoreActionsButton = (doc: Document): HTMLElement | null =>
-  findButtonByLabel(doc, (label) => label.includes('more actions'));
+  findButtonByLabel(doc, ACTION_BUTTON_SELECTOR, (label) =>
+    label.includes('more actions')
+  );
 
 const findSaveButton = (doc: Document): HTMLElement | null =>
-  findButtonByLabel(doc, (label) => label.startsWith('save'));
+  findButtonByLabel(doc, ACTION_BUTTON_SELECTOR, (label) =>
+    label.startsWith('save')
+  );
 
 /**
  * Drive YouTube's own UI: open the "More actions" menu and click
@@ -173,9 +206,94 @@ export const triggerSaveToWatchLater = async (
   return true;
 };
 
+const CARD_MENU_SELECTOR = [
+  '#menu yt-icon-button button',
+  '#menu ytd-button-renderer button',
+  '#menu button',
+  'ytd-menu-navigation-renderer button',
+].join(', ');
+
+/** The ⋯ "Action menu" button on a feed video card. */
+const findCardMenuButton = (card: Element): HTMLElement | null => {
+  const candidates = card.querySelectorAll<HTMLElement>(
+    `${CARD_MENU_SELECTOR}, button`
+  );
+  for (const candidate of candidates) {
+    const label = norm(
+      candidate.getAttribute('aria-label') ??
+        candidate.getAttribute('title') ??
+        candidate.textContent
+    );
+    if (label.includes('action menu') || label.includes('more actions')) {
+      return candidate;
+    }
+  }
+  return null;
+};
+
+const openCardMenu = (card: Element): boolean => {
+  const button = findCardMenuButton(card);
+  if (!button) {
+    log.warn('card action-menu button not found');
+    return false;
+  }
+  clickElement(button);
+  return true;
+};
+
+/**
+ * Feed-card variant of {@link triggerNotInterested}: opens the card's ⋯
+ * menu and clicks "Not interested". Menus render at document level, so the
+ * item lookup stays document-scoped.
+ */
+export const triggerCardNotInterested = async (
+  card: Element,
+  doc: Document = document
+): Promise<boolean> => {
+  if (!openCardMenu(card)) return false;
+  const item = await waitForMenuItem(doc, 'not interested');
+  if (!item) {
+    log.warn('"Not interested" menu item not found');
+    return false;
+  }
+  clickElement(item);
+  return true;
+};
+
+/**
+ * Feed-card variant of {@link triggerSaveToWatchLater}: opens the ⋯ menu,
+ * then either clicks a direct "Watch later" item or goes through
+ * "Save to playlist" → "Watch later".
+ */
+export const triggerCardSaveToWatchLater = async (
+  card: Element,
+  doc: Document = document
+): Promise<boolean> => {
+  if (!openCardMenu(card)) return false;
+
+  let item = await waitForMenuChoice(doc, ['watch later'], 1500);
+  if (!item) {
+    item = await waitForMenuChoice(doc, ['save to playlist', 'save'], 1000);
+    if (!item) {
+      log.warn('save menu item not found');
+      return false;
+    }
+    clickElement(item);
+    item = await waitForMenuChoice(doc, ['watch later'], 2000);
+    if (!item) {
+      log.warn('"Watch later" submenu item not found');
+      return false;
+    }
+  }
+  clickElement(item);
+  return true;
+};
+
 export interface QuickActionsHandle {
   element: HTMLElement;
   destroy(): void;
+  /** Re-sync dynamic content (feed rows) without rebuilding the panel. */
+  refresh?(): void;
 }
 
 const findInsertAnchor = (
@@ -272,5 +390,185 @@ export const injectQuickActions = (
   return {
     element: host,
     destroy: () => host.remove(),
+  };
+};
+
+export const FEED_ACTIONS_LIMIT = 10;
+const FEED_ITEM_SELECTOR = 'ytd-rich-item-renderer';
+
+const FEED_TITLE_SELECTORS = [
+  '#video-title',
+  '#video-title-link',
+  'h3 a',
+  'a#thumbnail',
+];
+
+const feedItemTitle = (item: Element): string => {
+  for (const selector of FEED_TITLE_SELECTORS) {
+    const titleEl = item.querySelector<HTMLElement>(selector);
+    if (!titleEl) continue;
+    const text = (
+      titleEl.getAttribute('aria-label') ??
+      titleEl.getAttribute('title') ??
+      titleEl.textContent ??
+      ''
+    )
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (text) return text;
+  }
+  return 'Untitled video';
+};
+
+const feedItems = (doc: Document): HTMLElement[] =>
+  Array.from(doc.querySelectorAll<HTMLElement>(FEED_ITEM_SELECTOR))
+    .filter(
+      (item) =>
+        !item.hasAttribute(HIDDEN_ATTR) && !item.closest(`[${HIDDEN_ATTR}]`)
+    )
+    .slice(0, FEED_ACTIONS_LIMIT);
+
+const findFeedAnchor = (
+  doc: Document
+): { node: Element; position: 'before' | 'prepend' } | null => {
+  const first = doc.querySelector(FEED_ITEM_SELECTOR);
+  if (first && !first.hasAttribute(HIDDEN_ATTR)) {
+    return { node: first, position: 'before' };
+  }
+  const contents = doc.querySelector('ytd-browse #contents');
+  if (contents) return { node: contents, position: 'prepend' };
+  return null;
+};
+
+const feedRow = (doc: Document, item: Element): HTMLElement => {
+  const row = el(doc, 'div', 'item');
+  const title = feedItemTitle(item);
+  const titleEl = el(doc, 'span', 'title', title);
+  titleEl.title = title;
+
+  const notInterestedBtn = el(doc, 'button', undefined, 'Not interested');
+  const saveBtn = el(doc, 'button', undefined, 'Save');
+  notInterestedBtn.type = 'button';
+  saveBtn.type = 'button';
+
+  const status = el(doc, 'span', 'status');
+  status.hidden = true;
+
+  const run = async (
+    action: 'not-interested' | 'save',
+    trigger: (card: Element, doc: Document) => Promise<boolean>
+  ): Promise<void> => {
+    notInterestedBtn.disabled = true;
+    saveBtn.disabled = true;
+    status.hidden = false;
+    status.textContent = 'Working…';
+    const ok = await trigger(item, doc);
+    status.textContent = ok
+      ? action === 'not-interested'
+        ? 'Feedback sent.'
+        : 'Saved to Watch Later.'
+      : 'Menu not found — use the ⋯ menu on the video instead.';
+    notInterestedBtn.disabled = false;
+    saveBtn.disabled = false;
+  };
+
+  notInterestedBtn.addEventListener('click', () => {
+    void run('not-interested', triggerCardNotInterested);
+  });
+  saveBtn.addEventListener('click', () => {
+    void run('save', triggerCardSaveToWatchLater);
+  });
+
+  row.append(titleEl, notInterestedBtn, saveBtn, status);
+  return row;
+};
+
+const feedRowItems = new WeakMap<HTMLElement, Element[]>();
+
+/** Rebuild the feed rows only when the visible item set changes. */
+const syncFeedRows = (
+  doc: Document,
+  list: HTMLElement,
+  items: Element[]
+): void => {
+  const prev = feedRowItems.get(list) ?? [];
+  if (
+    prev.length === items.length &&
+    prev.every((item, i) => item === items[i])
+  ) {
+    return;
+  }
+  feedRowItems.set(list, items);
+  list.replaceChildren(...items.map((item) => feedRow(doc, item)));
+};
+
+/**
+ * Inject the "Quick actions" section at the top of the feed: one row per
+ * visible video with per-card Not interested / Save buttons that drive
+ * that card's ⋯ menu. Rows re-sync via `refresh()` as the feed lazy-loads.
+ */
+export const injectFeedQuickActions = (
+  doc: Document = document
+): QuickActionsHandle | null => {
+  const items = feedItems(doc);
+  const existing = doc.getElementById(QUICK_ACTIONS_ID);
+
+  if (existing) {
+    const list = existing.shadowRoot?.querySelector('.feed');
+    if (list) {
+      if (items.length > 0) syncFeedRows(doc, list as HTMLElement, items);
+      return {
+        element: existing,
+        destroy: () => existing.remove(),
+        refresh: () => {
+          const current = feedItems(doc);
+          if (current.length > 0)
+            syncFeedRows(doc, list as HTMLElement, current);
+        },
+      };
+    }
+    return { element: existing, destroy: () => existing.remove() };
+  }
+
+  if (items.length === 0) {
+    log.warn('no feed items for quick actions');
+    return null;
+  }
+
+  const anchor = findFeedAnchor(doc);
+  if (!anchor) {
+    log.warn('no feed anchor found for quick actions');
+    return null;
+  }
+
+  const host = el(doc, 'div');
+  host.id = QUICK_ACTIONS_ID;
+
+  const shadow = host.attachShadow({ mode: 'open' });
+  const style = doc.createElement('style');
+  style.textContent = STYLES;
+  const section = el(doc, 'section', 'ytc-qa');
+  section.appendChild(el(doc, 'h3', undefined, 'Quick actions'));
+
+  const list = el(doc, 'div', 'feed');
+  syncFeedRows(doc, list, items);
+  section.appendChild(list);
+
+  shadow.append(style, section);
+
+  if (anchor.position === 'before') {
+    anchor.node.before(host);
+  } else {
+    (anchor.node as HTMLElement).insertBefore(host, anchor.node.firstChild);
+  }
+
+  log.info('feed quick actions injected');
+  return {
+    element: host,
+    destroy: () => host.remove(),
+    refresh: () => {
+      const current = feedItems(doc);
+      if (current.length > 0) syncFeedRows(doc, list, current);
+    },
   };
 };

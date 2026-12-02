@@ -1,7 +1,7 @@
 {
   "name": "YouTube Companion",
   "version": "0.0.1",
-  "description": "Hide YouTube Shorts everywhere and add watch-page quick actions — strips playlist params and offers Not interested / Save to Watch Later under the video.",
+  "description": "Hide YouTube Shorts everywhere and add quick actions on watch pages and the feed — strips playlist params and offers Not interested / Save to Watch Later.",
   "author": "Hieu Doan",
   "icons": {
     "16": "icons/16x16.png",

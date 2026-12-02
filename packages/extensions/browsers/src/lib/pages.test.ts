@@ -31,12 +31,19 @@ describe('pageKind', () => {
     );
   });
 
+  it('detects feed pages', () => {
+    expect(pageKind('https://www.youtube.com/')).toBe('feed');
+    expect(pageKind('https://youtube.com')).toBe('feed');
+    expect(pageKind('https://www.youtube.com/feed/subscriptions')).toBe('feed');
+    expect(pageKind('https://www.youtube.com/feed/trending')).toBe('feed');
+    expect(pageKind('https://m.youtube.com/')).toBe('feed');
+  });
+
   it('returns other for everything else', () => {
-    expect(pageKind('https://www.youtube.com/')).toBe('other');
-    expect(pageKind('https://www.youtube.com/feed/subscriptions')).toBe(
+    expect(pageKind('https://www.youtube.com/shortened')).toBe('other');
+    expect(pageKind('https://www.youtube.com/results?search_query=x')).toBe(
       'other'
     );
-    expect(pageKind('https://www.youtube.com/shortened')).toBe('other');
     expect(pageKind('garbage')).toBe('other');
   });
 });

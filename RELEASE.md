@@ -4,10 +4,10 @@ A free, open-source browser extension that cleans up youtube.com:
 
 - **Hide Shorts** — Shorts shelves, rail items, and guide entries are removed
   on every page; `/shorts/` links show a block notice instead.
-- **Watch page tools** — `?list=`/`?index=` playlist params are stripped from
-  watch URLs, and a _Quick actions_ section appears under the player with
-  **Not interested** and **Save to Watch Later** shortcuts that drive
-  YouTube's own menus.
+- **Quick actions** — `?list=`/`?index=` playlist params are stripped from
+  watch URLs; a _Quick actions_ section appears under the player on watch
+  pages and as a per-video list on the feed, with **Not interested** and
+  **Save to Watch Later** shortcuts that drive YouTube's own menus.
 
 No account, no telemetry, no data leaving your browser.
 

@@ -5,24 +5,25 @@ YouTube Companion browser extension. TypeScript, Manifest V3 (Chromium) + V2
 
 ## Structure
 
-- `src/content.ts` — content script: loads `storage.sync` state, detects
-  YouTube SPA navigations, applies page-kind features, answers popup state
-  queries
-- `src/popup.ts` — popup UI: `hideShorts`/`watchTools` toggles + active-tab
-  status line
-- `src/lib/pages.ts` — pure URL helpers (`isYouTubeUrl`, `pageKind`,
+- `src/content/index.ts` — content script: loads `storage.sync` state,
+  detects YouTube SPA navigations, applies page-kind features, answers popup
+  state queries
+- `src/popup/index.ts` — popup UI: `hideShorts`/`watchTools` toggles +
+  active-tab status line
+- `src/shared/pages.ts` — pure URL helpers (`isYouTubeUrl`, `pageKind`,
   `stripPlaylistParams`); DOM-free and unit-testable
-- `src/lib/shorts.ts` — `sweepShorts()`: hides feed items/shelves linking to
-  `/shorts`, plus the full-page block notice on direct Shorts visits
-- `src/lib/watch.ts` — `injectQuickActions()` shadow-DOM section under the
-  watch-page player and `injectFeedQuickActions()` per-video list on the
-  feed; `triggerNotInterested` / `triggerSaveToWatchLater` (watch page) and
-  `triggerCardNotInterested` / `triggerCardSaveToWatchLater` (feed cards)
-  drive YouTube's own menus
-- `src/lib/messages.ts` — `GET_STATE_ACTION`, `HIDE_SHORTS_KEY`,
+- `src/shared/messages.ts` — `GET_STATE_ACTION`, `HIDE_SHORTS_KEY`,
   `WATCH_TOOLS_KEY`, `CompanionState` — shared by content script and popup
-- `src/utils/log.ts` — `createLogger(prefix)`; debug logs stripped in
+- `src/shared/logger.ts` — `createLogger(prefix)`; debug logs stripped in
   production builds
+- `src/features/hide-shorts/shorts.ts` — `sweepShorts()`: hides feed
+  items/shelves linking to `/shorts`, plus the full-page block notice on
+  direct Shorts visits
+- `src/features/watch-tools/watch.ts` — `injectQuickActions()` shadow-DOM
+  section under the watch-page player and `injectFeedQuickActions()`
+  per-video list on the feed; `triggerNotInterested` /
+  `triggerSaveToWatchLater` (watch page) and `triggerCardNotInterested` /
+  `triggerCardSaveToWatchLater` (feed cards) drive YouTube's own menus
 - `dist/v2` + `dist/v3` — built extension bundles (webpack)
 - `download/` — packaged `youtube-companion-v{2,3}.{zip,xpi,crx}` artifacts
 
@@ -53,13 +54,13 @@ make zip|xpi|crx      # package artifacts into download/
   handled by a debounced (250ms) `MutationObserver` sweep.
 - Injected UI renders inside a shadow root (`ytc-quick-actions`); keep all
   widget styling in the `STYLES` string — never rely on page CSS.
-- `lib/watch.ts` actions reuse YouTube's own UI ("More actions" → "Not
+- `features/watch-tools/watch.ts` actions reuse YouTube's own UI ("More actions" → "Not
   interested", "Save" → "Watch later"; card ⋯ menu on the feed) — do not
   call private APIs; degrade to `false` + a status message when controls
   are absent.
-- `lib/pages.ts` stays DOM-free; `lib/shorts.ts`/`lib/watch.ts` take an
+- `shared/pages.ts` stays DOM-free; `features/*/shorts.ts`/`watch.ts` take an
   injectable `Document`/`ParentNode` so tests can drive them with jsdom.
-- Message actions live in `lib/messages.ts` — never string-literal actions.
+- Message actions live in `shared/messages.ts` — never string-literal actions.
 - Hidden Shorts elements are tagged with `data-ytc-hidden` so sweeps are
   idempotent.
 

@@ -1,14 +1,17 @@
-import { createLogger } from './utils/log';
+import { createLogger } from '../shared/logger';
 import {
   GET_STATE_ACTION,
   HIDE_SHORTS_KEY,
   WATCH_TOOLS_KEY,
-} from './lib/messages';
-import type { CompanionState } from './lib/messages';
-import { isYouTubeUrl, pageKind, stripPlaylistParams } from './lib/pages';
-import { sweepShorts } from './lib/shorts';
-import { injectFeedQuickActions, injectQuickActions } from './lib/watch';
-import type { QuickActionsHandle } from './lib/watch';
+} from '../shared/messages';
+import type { CompanionState } from '../shared/messages';
+import { isYouTubeUrl, pageKind, stripPlaylistParams } from '../shared/pages';
+import { sweepShorts } from '../features/hide-shorts/shorts';
+import {
+  injectFeedQuickActions,
+  injectQuickActions,
+} from '../features/watch-tools/watch';
+import type { QuickActionsHandle } from '../features/watch-tools/watch';
 
 const log = createLogger('Content:');
 

@@ -1,5 +1,5 @@
-import { createLogger } from '../utils/log';
-import { HIDDEN_ATTR } from './shorts';
+import { createLogger } from '../../shared/logger';
+import { HIDDEN_ATTR } from '../hide-shorts/shorts';
 
 const log = createLogger('Watch:');
 

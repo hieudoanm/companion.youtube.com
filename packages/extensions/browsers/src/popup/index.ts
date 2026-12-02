@@ -2,9 +2,9 @@ import {
   GET_STATE_ACTION,
   HIDE_SHORTS_KEY,
   WATCH_TOOLS_KEY,
-} from './lib/messages';
-import type { CompanionState } from './lib/messages';
-import { isYouTubeUrl, pageKind } from './lib/pages';
+} from '../shared/messages';
+import type { CompanionState } from '../shared/messages';
+import { isYouTubeUrl, pageKind } from '../shared/pages';
 
 const hideShortsToggle = document.getElementById(
   'hideShortsToggle'

@@ -1,4 +1,4 @@
-import { createLogger } from '../utils/log';
+import { createLogger } from '../../shared/logger';
 
 const log = createLogger('Shorts:');
 

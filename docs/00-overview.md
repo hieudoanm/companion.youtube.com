@@ -5,7 +5,7 @@ Product vision and scope for `youtube.com` tools.
 - **What it is:** a browser extension that (a) hides YouTube Shorts on every
   page — feed items, shelves, guide entries — and shows a block notice on
   direct `/shorts/` visits, and (b) on watch pages strips `?list=`/`?index=`
-  playlist params and injects a *Quick actions* panel (Not interested, Save
+  playlist params and injects a _Quick actions_ panel (Not interested, Save
   to Watch Later) under the player. Plus a companion landing site.
 - **Why it exists:** Shorts dominate recommendations and watch URLs silently
   enqueue autoplay playlists; the extension removes both frictions locally.

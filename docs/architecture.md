@@ -2,16 +2,16 @@
 
 ## Components
 
-| File/dir              | Responsibility                                            |
-| --------------------- | --------------------------------------------------------- |
-| `src/lib/pages.ts`    | URL helpers: `isYouTubeUrl`, `pageKind`, `stripPlaylistParams` |
-| `src/lib/shorts.ts`   | `sweepShorts()` — hides feed items/shelves linking to `/shorts/` |
-| `src/lib/watch.ts`    | `injectQuickActions()` shadow-DOM panel + menu drivers (`triggerNotInterested`, `triggerSaveToWatchLater`) |
-| `src/lib/messages.ts` | Storage keys (`hideShorts`, `watchTools`) + message contract |
-| `src/content.ts`      | Injection, SPA navigation detection, feature toggles, Shorts block notice |
-| `src/popup.ts` + `public/popup.html`/`popup.css` | Toolbar popup UI |
-| `src/utils/log.ts`    | `[YOUTUBE]`-prefixed logger                              |
-| `webpack.config.ts`   | Dual build → `dist/v2` (MV2) + `dist/v3` (MV3)           |
+| File/dir                                         | Responsibility                                                                                             |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `src/lib/pages.ts`                               | URL helpers: `isYouTubeUrl`, `pageKind`, `stripPlaylistParams`                                             |
+| `src/lib/shorts.ts`                              | `sweepShorts()` — hides feed items/shelves linking to `/shorts/`                                           |
+| `src/lib/watch.ts`                               | `injectQuickActions()` shadow-DOM panel + menu drivers (`triggerNotInterested`, `triggerSaveToWatchLater`) |
+| `src/lib/messages.ts`                            | Storage keys (`hideShorts`, `watchTools`) + message contract                                               |
+| `src/content.ts`                                 | Injection, SPA navigation detection, feature toggles, Shorts block notice                                  |
+| `src/popup.ts` + `public/popup.html`/`popup.css` | Toolbar popup UI                                                                                           |
+| `src/utils/log.ts`                               | `[YOUTUBE]`-prefixed logger                                                                                |
+| `webpack.config.ts`                              | Dual build → `dist/v2` (MV2) + `dist/v3` (MV3)                                                             |
 
 ## Data flow
 

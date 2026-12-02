@@ -8,21 +8,21 @@ Product strategy · Functional requirements · Architecture · Delivery roadmap
 
 ## Normative documents
 
-| #   | Document                                                 | Governs                                      |
-| --- | -------------------------------------------------------- | -------------------------------------------- |
-| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                     |
-| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements       |
-| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                       |
-| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios          |
-| 04  | [`04-architecture.md`](04-architecture.md)               | Package boundaries, message flow             |
-| 05  | [`05-data-model.md`](05-data-model.md)                   | Storage keys, page kinds, DOM contracts      |
-| 06  | [`06-api-specification.md`](06-api-specification.md)     | Extension message contract, storage schema   |
-| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Block notice, quick-actions panel, popup UX  |
-| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy   |
-| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria   |
-| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                         |
-| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, packaging        |
-| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback   |
+| #   | Document                                                 | Governs                                     |
+| --- | -------------------------------------------------------- | ------------------------------------------- |
+| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                    |
+| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements      |
+| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                      |
+| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios         |
+| 04  | [`04-architecture.md`](04-architecture.md)               | Package boundaries, message flow            |
+| 05  | [`05-data-model.md`](05-data-model.md)                   | Storage keys, page kinds, DOM contracts     |
+| 06  | [`06-api-specification.md`](06-api-specification.md)     | Extension message contract, storage schema  |
+| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Block notice, quick-actions panel, popup UX |
+| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy  |
+| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria  |
+| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                        |
+| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, packaging       |
+| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback  |
 
 ---
 
@@ -35,11 +35,11 @@ plus a landing site with download instructions.
 
 ## 2. Target users
 
-| Persona            | Primary need                                  | Desired outcome                  |
-| ------------------ | --------------------------------------------- | -------------------------------- |
-| Distracted viewer  | Stop Shorts recommendations                   | Clean feed, no Shorts surfaces   |
-| Deliberate viewer  | Faster video feedback actions                 | One-click Not interested / Save |
-| Privacy-conscious  | No tracking, minimal permissions              | Local-only DOM extension         |
+| Persona           | Primary need                     | Desired outcome                 |
+| ----------------- | -------------------------------- | ------------------------------- |
+| Distracted viewer | Stop Shorts recommendations      | Clean feed, no Shorts surfaces  |
+| Deliberate viewer | Faster video feedback actions    | One-click Not interested / Save |
+| Privacy-conscious | No tracking, minimal permissions | Local-only DOM extension        |
 
 ## 3. Scope and priorities
 
@@ -67,10 +67,10 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface                       | Purpose                                            |
-| ----------------------------- | -------------------------------------------------- |
-| `packages/extensions/browsers`| MV2+MV3 extension: content script + popup          |
-| `packages/landing`            | Next.js static site → GitHub Pages                 |
+| Surface                        | Purpose                                   |
+| ------------------------------ | ----------------------------------------- |
+| `packages/extensions/browsers` | MV2+MV3 extension: content script + popup |
+| `packages/landing`             | Next.js static site → GitHub Pages        |
 
 ## 7. Technical architecture
 

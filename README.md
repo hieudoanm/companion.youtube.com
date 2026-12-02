@@ -8,7 +8,7 @@ Companion** hides Shorts everywhere and adds watch-page quick actions.
 - **Hide Shorts** — removes Shorts shelves, rail items, and guide entries on
   every YouTube page; opening a `/shorts/` link shows a block notice instead.
 - **Watch page tools** — strips `?list=`/`?index=` playlist params from watch
-  URLs and injects a *Quick actions* section under the player with
+  URLs and injects a _Quick actions_ section under the player with
   **Not interested** (drives YouTube's own feedback menu) and
   **Save to Watch Later**.
 - Everything runs locally in the content script — no accounts, no telemetry,

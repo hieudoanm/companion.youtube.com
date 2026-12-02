@@ -2,13 +2,13 @@
 
 ## Layers
 
-| Layer | Tool | Scope |
-| --- | --- | --- |
-| Unit | Vitest + jsdom | `src/lib/*` — pure URL helpers, DOM sweepers, menu drivers |
-| Manifest lint | `web-ext lint` | `dist/v2` + `dist/v3` via `make lint` |
-| Build | webpack + `make build` | Both bundles must compile and package |
-| Landing | Vitest (jsdom) + `next build` | sitemap/downloads tests + static export |
-| CI | `.github/workflows/ci.yaml` | quality → build → release + landing deploy |
+| Layer         | Tool                          | Scope                                                      |
+| ------------- | ----------------------------- | ---------------------------------------------------------- |
+| Unit          | Vitest + jsdom                | `src/lib/*` — pure URL helpers, DOM sweepers, menu drivers |
+| Manifest lint | `web-ext lint`                | `dist/v2` + `dist/v3` via `make lint`                      |
+| Build         | webpack + `make build`        | Both bundles must compile and package                      |
+| Landing       | Vitest (jsdom) + `next build` | sitemap/downloads tests + static export                    |
+| CI            | `.github/workflows/ci.yaml`   | quality → build → release + landing deploy                 |
 
 ## Conventions
 

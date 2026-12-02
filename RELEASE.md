@@ -5,7 +5,7 @@ A free, open-source browser extension that cleans up youtube.com:
 - **Hide Shorts** — Shorts shelves, rail items, and guide entries are removed
   on every page; `/shorts/` links show a block notice instead.
 - **Watch page tools** — `?list=`/`?index=` playlist params are stripped from
-  watch URLs, and a *Quick actions* section appears under the player with
+  watch URLs, and a _Quick actions_ section appears under the player with
   **Not interested** and **Save to Watch Later** shortcuts that drive
   YouTube's own menus.
 
@@ -13,10 +13,10 @@ No account, no telemetry, no data leaving your browser.
 
 ### Downloads
 
-| Browser | Assets |
-| --- | --- |
-| Chromium (MV3) | [youtube-companion-v3.crx](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.crx) · [youtube-companion-v3.zip](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.zip) · [youtube-companion-v3.xpi](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.xpi) |
-| Firefox / legacy (MV2) | [youtube-companion-v2.xpi](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v2.xpi) · [youtube-companion-v2.zip](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v2.zip) |
+| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chromium (MV3)         | [youtube-companion-v3.crx](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.crx) · [youtube-companion-v3.zip](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.zip) · [youtube-companion-v3.xpi](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.xpi) |
+| Firefox / legacy (MV2) | [youtube-companion-v2.xpi](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v2.xpi) · [youtube-companion-v2.zip](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v2.zip)                                                                                                                          |
 
 Or install from the command line:
 
@@ -28,9 +28,9 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/youtube.com/master/script
 ### Install
 
 - **Chrome/Edge/Brave** — drag `youtube-companion-v3.crx` onto `chrome://extensions`,
-  or unzip `youtube-companion-v3.zip` and *Load unpacked*.
-- **Firefox** — open `about:debugging` → *This Firefox* → *Load Temporary
-  Add-on* → pick `youtube-companion-v2.xpi`.
+  or unzip `youtube-companion-v3.zip` and _Load unpacked_.
+- **Firefox** — open `about:debugging` → _This Firefox_ → _Load Temporary
+  Add-on_ → pick `youtube-companion-v2.xpi`.
 
 ### Links
 

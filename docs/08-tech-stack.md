@@ -1,18 +1,18 @@
 # 08 — Tech stack
 
-| Area          | Choice                                                        |
-| ------------- | ------------------------------------------------------------- |
-| Language      | TypeScript (strict)                                           |
-| Extension     | Plain TS + webpack 5 dual build (no framework runtime)        |
-| Manifests     | MV3 (`dist/v3`, Chromium/Firefox ≥ 109) + MV2 (`dist/v2`)      |
-| Packaging     | `Makefile` + `web-ext` (xpi), Chrome `--pack-extension` (crx), `zip` |
-| CRX signing   | `scripts/make-crx.py` helper                                   |
-| Tests         | Vitest + jsdom (unit), `web-ext lint` (manifest lint)         |
-| Lint/format   | ESLint 10 (typescript-eslint), Prettier 3 + tailwind plugin   |
-| Monorepo      | pnpm 12 workspaces + Turborepo 2                              |
-| Landing       | Next.js 16 (App Router, `output: "export"`), React 19, Tailwind v4 + DaisyUI 5 |
-| Git hooks     | Husky 9 (lint-staged + commitlint, Conventional Commits)      |
-| Node          | 26.14.0 (`.nvmrc`/`.node-version`/engines)                     |
+| Area        | Choice                                                                         |
+| ----------- | ------------------------------------------------------------------------------ |
+| Language    | TypeScript (strict)                                                            |
+| Extension   | Plain TS + webpack 5 dual build (no framework runtime)                         |
+| Manifests   | MV3 (`dist/v3`, Chromium/Firefox ≥ 109) + MV2 (`dist/v2`)                      |
+| Packaging   | `Makefile` + `web-ext` (xpi), Chrome `--pack-extension` (crx), `zip`           |
+| CRX signing | `scripts/make-crx.py` helper                                                   |
+| Tests       | Vitest + jsdom (unit), `web-ext lint` (manifest lint)                          |
+| Lint/format | ESLint 10 (typescript-eslint), Prettier 3 + tailwind plugin                    |
+| Monorepo    | pnpm 12 workspaces + Turborepo 2                                               |
+| Landing     | Next.js 16 (App Router, `output: "export"`), React 19, Tailwind v4 + DaisyUI 5 |
+| Git hooks   | Husky 9 (lint-staged + commitlint, Conventional Commits)                       |
+| Node        | 26.14.0 (`.nvmrc`/`.node-version`/engines)                                     |
 
 ## Dependency policy
 

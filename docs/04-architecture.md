@@ -2,10 +2,10 @@
 
 ## Packages
 
-| Package                     | Kind              | Output                              |
-| --------------------------- | ----------------- | ----------------------------------- |
-| `packages/extensions/browsers` | Browser extension | `dist/v2` (MV2) + `dist/v3` (MV3), `download/` artifacts |
-| `packages/landing`          | Next.js 16 static export | `out/` → GitHub Pages          |
+| Package                        | Kind                     | Output                                                   |
+| ------------------------------ | ------------------------ | -------------------------------------------------------- |
+| `packages/extensions/browsers` | Browser extension        | `dist/v2` (MV2) + `dist/v3` (MV3), `download/` artifacts |
+| `packages/landing`             | Next.js 16 static export | `out/` → GitHub Pages                                    |
 
 Turborepo orchestrates `build`/`dev`/`lint`/`test`/`typecheck`/`format`;
 Husky + commitlint enforce Conventional Commits.

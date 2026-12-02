@@ -2,13 +2,13 @@
 
 ## CI (`.github/workflows/ci.yaml`)
 
-| Job               | Trigger              | Does                                              |
-| ----------------- | -------------------- | ------------------------------------------------- |
-| extension-quality | push/PR to `master`  | typecheck, `lint:check`, `format:check`, `test`   |
-| extension-build   | after quality        | webpack build + `make build` → staged artifacts   |
-| release           | push to `master`     | force-updates rolling `latest` release (RELEASE.md notes) |
-| landing-build     | push/PR to `master`  | landing typecheck/lint/test/`next build` → Pages artifact |
-| landing-deploy    | push to `master`     | `actions/deploy-pages`                            |
+| Job               | Trigger             | Does                                                      |
+| ----------------- | ------------------- | --------------------------------------------------------- |
+| extension-quality | push/PR to `master` | typecheck, `lint:check`, `format:check`, `test`           |
+| extension-build   | after quality       | webpack build + `make build` → staged artifacts           |
+| release           | push to `master`    | force-updates rolling `latest` release (RELEASE.md notes) |
+| landing-build     | push/PR to `master` | landing typecheck/lint/test/`next build` → Pages artifact |
+| landing-deploy    | push to `master`    | `actions/deploy-pages`                                    |
 
 ## Release artifact contract
 

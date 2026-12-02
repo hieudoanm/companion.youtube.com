@@ -31,12 +31,12 @@ Both optional; absent ⇒ enabled. Written only by the popup.
 
 ## DOM-level "API" — YouTube surfaces consumed
 
-| Surface | Use |
-| --- | --- |
-| `ytd-menu-popup-renderer` items | Source of truth for Not interested / Watch later clicks |
-| `#actions` / `#top-level-buttons-computed` buttons | More-actions and Save triggers |
-| `history.replaceState` | Playlist-param stripping without reload |
-| `yt-navigate-finish` event + `popstate` | SPA navigation signals |
+| Surface                                            | Use                                                     |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| `ytd-menu-popup-renderer` items                    | Source of truth for Not interested / Watch later clicks |
+| `#actions` / `#top-level-buttons-computed` buttons | More-actions and Save triggers                          |
+| `history.replaceState`                             | Playlist-param stripping without reload                 |
+| `yt-navigate-finish` event + `popstate`            | SPA navigation signals                                  |
 
 No YouTube internal (Polymer) APIs are called — all interaction goes through
 real DOM elements so YouTube's own handlers perform the actions.

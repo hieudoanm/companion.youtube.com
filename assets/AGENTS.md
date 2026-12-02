@@ -26,10 +26,12 @@ Rules for working in `assets/`.
   `youtube-companion-v{2,3}.{zip,xpi,crx}` from the `latest` release; the extension
   builds via `pnpm --filter @youtube/browser build`.
 - Keep the demo dark-terminal aesthetic: `#0b0b0b` background, `#141414`
-  window, `#ff8a5c` prompt, `#7dd3a8` success, `#e8834a`/`#b06a45` accent
-  bars, mono font stack.
-- `og.svg` is 1280x640; `logo.svg` is a 420x420 rounded mark (coral gradient +
-  spark) that renders as the site favicon/logo.
+  window, `#ff8a5c` prompt, `#7dd3a8` success, `#e8834a`/`#b06a45` accents,
+  mono font stack.
+- `og.svg` is 1280x640; `logo.svg` is a 420x420 rounded mark (red gradient +
+  white play triangle) that renders as the site favicon/logo. The extension
+  icon set in `packages/extensions/browsers/public/icons/` renders the same
+  mark — regenerate its PNGs from `icon.svg` when the mark changes.
 
 ## Validation
 

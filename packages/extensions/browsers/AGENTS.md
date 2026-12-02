@@ -5,21 +5,27 @@ YouTube Companion browser extension. TypeScript, Manifest V3 (Chromium) + V2
 
 ## Structure
 
-- `src/content.ts` — content script: navigation detection (`yt-navigate-finish`,
-  `popstate`, 1.5 s fallback poll for SPA navigations), feature toggles,
-  Shorts block notice.
-- `src/popup.ts` — popup UI: feature toggles + active-tab status.
-- `src/lib/` — DOM-free testable modules:
-  - `pages.ts` — URL helpers (`isYouTubeUrl`, `pageKind`,
-    `stripPlaylistParams`)
-  - `shorts.ts` — `sweepShorts()` hides feed items/shelves linking to
-    `/shorts/` (idempotent via `data-ytc-hidden`)
-  - `watch.ts` — `injectQuickActions()` shadow-DOM section +
-    `triggerNotInterested`/`triggerSaveToWatchLater` driving YouTube's own
-    menus
-  - `messages.ts` — storage keys + message action constants
+- `src/content.ts` — content script: loads `storage.sync` state, detects
+  YouTube SPA navigations, applies page-kind features, answers popup state
+  queries
+- `src/popup.ts` — popup UI: `hideShorts`/`watchTools` toggles + active-tab
+  status line
+- `src/lib/pages.ts` — pure URL helpers (`isYouTubeUrl`, `pageKind`,
+  `stripPlaylistParams`); DOM-free and unit-testable
+- `src/lib/shorts.ts` — `sweepShorts()`: hides feed items/shelves linking to
+  `/shorts`, plus the full-page block notice on direct Shorts visits
+- `src/lib/watch.ts` — `injectQuickActions()` shadow-DOM section under the
+  watch-page player; `triggerNotInterested` / `triggerSaveToWatchLater` drive
+  YouTube's own menus
+- `src/lib/messages.ts` — `GET_STATE_ACTION`, `HIDE_SHORTS_KEY`,
+  `WATCH_TOOLS_KEY`, `CompanionState` — shared by content script and popup
+- `src/utils/log.ts` — `createLogger(prefix)`; debug logs stripped in
+  production builds
 - `dist/v2` + `dist/v3` — built extension bundles (webpack)
 - `download/` — packaged `youtube-companion-v{2,3}.{zip,xpi,crx}` artifacts
+
+There is **no background script** — the extension is content script + popup
+only; the sole permission is `storage`.
 
 ## Commands
 
@@ -35,23 +41,24 @@ make zip|xpi|crx      # package artifacts into download/
 
 ## Conventions
 
-- Content script + manifests are scoped to `youtube.com` / `*.youtube.com` /
-  `m.youtube.com` only — do not widen host permissions.
-- Keep `lib/` modules DOM-pure where possible (injectable `doc`/`root`
-  parameters) so they stay unit-testable under jsdom; YouTube's real DOM is
-  never required in tests.
-- Quick actions render inside a shadow root — never rely on page CSS, and
-  keep all widget styling in the `STYLES` string in `watch.ts`.
-- "Not interested" / "Watch later" must go through YouTube's own UI
-  (`ytd-menu-popup-renderer` items) — do not call internal APIs or fabricate
-  feedback.
-- Message actions and storage keys live in `lib/messages.ts` — content
-  script and popup both import the constants; never string-literal actions.
-- Feature toggles are `storage.sync` keys `hideShorts` / `watchTools`
-  (default on); the content script re-applies on `storage.onChanged`.
-- YouTube is an SPA: navigation is detected via `yt-navigate-finish` +
-  `popstate` + a 1.5 s poll fallback; DOM sweeps are debounced 250 ms via
-  `MutationObserver`.
+- Content script and manifests are scoped to `youtube.com` / `*.youtube.com`
+  (incl. `m.youtube.com`) — do not widen host permissions.
+- Feature state lives in `chrome.storage.sync` under `hideShorts` and
+  `watchTools` (both default **on**); the content script re-applies on
+  `storage.onChanged`.
+- YouTube is an SPA — navigation is detected via `yt-navigate-finish`,
+  `popstart`/`popstate`, and a 1.5s `location` poll fallback. DOM changes are
+  handled by a debounced (250ms) `MutationObserver` sweep.
+- Injected UI renders inside a shadow root (`ytc-quick-actions`); keep all
+  widget styling in the `STYLES` string — never rely on page CSS.
+- `lib/watch.ts` actions reuse YouTube's own UI ("More actions" → "Not
+  interested", "Save" → "Watch later") — do not call private APIs; degrade
+  to `false` + a status message when controls are absent.
+- `lib/pages.ts` stays DOM-free; `lib/shorts.ts`/`lib/watch.ts` take an
+  injectable `Document`/`ParentNode` so tests can drive them with jsdom.
+- Message actions live in `lib/messages.ts` — never string-literal actions.
+- Hidden Shorts elements are tagged with `data-ytc-hidden` so sweeps are
+  idempotent.
 
 ## Validation
 

@@ -2,15 +2,16 @@
 
 Product vision and scope for `youtube.com` tools.
 
-- **What it is:** a browser extension injecting a usage widget into
-  youtube.com — a pill plus expandable panel showing rate-limit windows
-  (5-hour session, weekly buckets) fetched from YouTube's usage API — and a
-  companion landing site.
-- **Why it exists:** YouTube's plan limits aren't visible while chatting;
-  the widget surfaces them without leaving the page.
+- **What it is:** a browser extension that (a) hides YouTube Shorts on every
+  page — feed items, shelves, guide entries — and shows a block notice on
+  direct `/shorts/` visits, and (b) on watch pages strips `?list=`/`?index=`
+  playlist params and injects a *Quick actions* panel (Not interested, Save
+  to Watch Later) under the player. Plus a companion landing site.
+- **Why it exists:** Shorts dominate recommendations and watch URLs silently
+  enqueue autoplay playlists; the extension removes both frictions locally.
 - **Surfaces:** `packages/extensions/browsers` (webpack dual build →
   `dist/v2` MV2 + `dist/v3` MV3) and `packages/landing` (Next.js static
   export → GitHub Pages).
-- **Scope boundary:** read-only usage display; host permissions stay
-  scoped to `youtube.com` / `*.youtube.com`; no message sending, no scraping
-  of chat content.
+- **Scope boundary:** DOM-only enhancements on youtube.com; host permissions
+  stay scoped to `youtube.com` / `*.youtube.com` / `m.youtube.com`; no
+  message sending, no history scraping, no external requests.

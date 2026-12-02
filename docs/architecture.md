@@ -2,39 +2,41 @@
 
 ## Components
 
-| File/dir           | Responsibility                                  |
-| ------------------ | ----------------------------------------------- |
-| `src/lib/usage.ts` | Usage API client: org resolution, fetch, parse  |
-| `src/lib/widget.ts`| Shadow-DOM pill + panel rendering               |
-| `src/lib/messages.ts` | Message contract (UsageResponse incl. notice) |
-| `src/content.ts`   | Injection, refresh loop, state on youtube.com     |
-| `src/popup.ts` + `public/popup.html` | Toolbar popup UI         |
-| `src/background.ts`| MV2/MV3 service-worker glue                     |
-| `src/utils/log.ts` | `[YOUTUBE]`-prefixed logger                      |
-| `webpack.config.ts`| Dual build → `dist/v2` + `dist/v3`               |
+| File/dir              | Responsibility                                            |
+| --------------------- | --------------------------------------------------------- |
+| `src/lib/pages.ts`    | URL helpers: `isYouTubeUrl`, `pageKind`, `stripPlaylistParams` |
+| `src/lib/shorts.ts`   | `sweepShorts()` — hides feed items/shelves linking to `/shorts/` |
+| `src/lib/watch.ts`    | `injectQuickActions()` shadow-DOM panel + menu drivers (`triggerNotInterested`, `triggerSaveToWatchLater`) |
+| `src/lib/messages.ts` | Storage keys (`hideShorts`, `watchTools`) + message contract |
+| `src/content.ts`      | Injection, SPA navigation detection, feature toggles, Shorts block notice |
+| `src/popup.ts` + `public/popup.html`/`popup.css` | Toolbar popup UI |
+| `src/utils/log.ts`    | `[YOUTUBE]`-prefixed logger                              |
+| `webpack.config.ts`   | Dual build → `dist/v2` (MV2) + `dist/v3` (MV3)           |
 
 ## Data flow
 
 ```
-youtube.com page
-  → content.ts (refresh timer / message)
-  → usage.ts: GET /api/organizations → pick org (chat capability
-    → lastActiveOrg cookie → order)
-  → GET /api/organizations/{org}/usage
-  → unwrap envelope → map windows (aliases tolerated)
-  → UsageResult: usage | notice | error(+diagnostics)
-  → widget.ts renders pill/panel; popup mirrors
+youtube.com page (SPA)
+  → content.ts init (guard attr, style injection)
+  → chrome.storage.sync → feature state { hideShorts, watchTools }
+  → navigation: yt-navigate-finish / popstate / 1.5s poll → applyForPage()
+      ├─ /shorts/*         → block notice overlay (when hideShorts on)
+      ├─ /watch            → stripPlaylistParams() via history.replaceState
+      │                     + injectQuickActions() under #below / #player
+      └─ everything        → sweepShorts() (debounced 250ms MutationObserver)
+  → popup ↔ content: GET_STATE_ACTION message → CompanionState
 ```
 
 ## Key decisions
 
-- **Org capability ordering:** `chat`-capable org first because
-  API-console orgs return the all-null schema instead of an error.
-- **Notice over error:** all-null windows on a recognized schema mean
-  "plan doesn't report usage" — surfaced as `notice`, not failure.
-- **Diagnostics in errors:** parse failures embed payload shape (keys,
-  inner window shape, org capabilities) so API drift is diagnosable
-  without code changes.
-- **Shadow DOM:** the widget can't be styled/broken by youtube.com CSS.
-- **Single webpack source → two manifests:** MV2 and MV3 share all code;
-  only manifest/background wiring differs.
+- **Drive YouTube's UI, don't fake it.** "Not interested" clicks through the
+  real `ytd-menu-popup-renderer` items; "Save to Watch Later" clicks Save →
+  Watch later. No internal API calls, no fabricated feedback.
+- **Shadow DOM for injected UI.** The quick-actions panel lives in an open
+  shadow root so YouTube's CSS cannot leak in or out.
+- **Idempotent sweeps.** Hidden elements carry `data-ytc-hidden`; repeated
+  `sweepShorts()` calls are cheap no-ops.
+- **`history.replaceState`, not navigation.** Playlist params are stripped
+  without a reload, preserving player state and back-button history.
+- **Dual manifest from one source.** `public/manifest/v2` + `v3` are copied
+  per build; only permission/host declaration style differs.

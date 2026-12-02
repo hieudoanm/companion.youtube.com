@@ -1,50 +1,52 @@
 # youtube.com tools — Product Specification
 
-Product strategy · Functional requirements · Architecture · Data model ·
-Delivery roadmap
+Product strategy · Functional requirements · Architecture · Delivery roadmap
 
-> This document is the product-strategy source. The normative implementation set
-> is [`00`–`12`](#normative-documents). Where this document and the numbered
-> documents disagree on implementation detail, the numbered documents govern.
+> The normative implementation set is [`00`–`12`](#normative-documents).
+> Where this document and the numbered documents disagree on implementation
+> detail, the numbered documents govern.
 
 ## Normative documents
 
-| #   | Document                                                 | Governs                                                      |
-| --- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                                     |
-| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements                       |
-| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                                       |
-| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                          |
-| 04  | [`04-architecture.md`](04-architecture.md)               | Package boundaries, message flow, widget architecture        |
-| 05  | [`05-data-model.md`](05-data-model.md)                   | Usage windows, org resolution, storage keys                  |
-| 06  | [`06-api-specification.md`](06-api-specification.md)     | YouTube companion API surface, extension message contract         |
-| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Widget, panel, popup UX                                      |
-| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy                   |
-| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria                   |
-| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                         |
-| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, packaging                        |
-| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback                   |
+| #   | Document                                                 | Governs                                      |
+| --- | -------------------------------------------------------- | -------------------------------------------- |
+| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                     |
+| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements       |
+| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                       |
+| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios          |
+| 04  | [`04-architecture.md`](04-architecture.md)               | Package boundaries, message flow             |
+| 05  | [`05-data-model.md`](05-data-model.md)                   | Storage keys, page kinds, DOM contracts      |
+| 06  | [`06-api-specification.md`](06-api-specification.md)     | Extension message contract, storage schema   |
+| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Block notice, quick-actions panel, popup UX  |
+| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy   |
+| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria   |
+| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                         |
+| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, packaging        |
+| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback   |
 
 ---
 
 ## 1. Product vision
 
-A browser extension that shows your YouTube plan usage — 5-hour session and
-weekly windows — in a floating widget on youtube.com, plus a landing site
-with download instructions.
+A browser extension that declutters youtube.com: **YouTube Companion** hides
+Shorts everywhere and adds watch-page quick actions — stripping playlist
+params and offering Not interested / Save to Watch Later under the player —
+plus a landing site with download instructions.
 
 ## 2. Target users
 
-| Persona        | Primary need                        | Desired outcome                     |
-| -------------- | ----------------------------------- | ----------------------------------- |
-| YouTube user    | See remaining quota at a glance     | Always-visible usage widget         |
-| Free user      | Understand why no stats appear      | Graceful "not available" notice     |
+| Persona            | Primary need                                  | Desired outcome                  |
+| ------------------ | --------------------------------------------- | -------------------------------- |
+| Distracted viewer  | Stop Shorts recommendations                   | Clean feed, no Shorts surfaces   |
+| Deliberate viewer  | Faster video feedback actions                 | One-click Not interested / Save |
+| Privacy-conscious  | No tracking, minimal permissions              | Local-only DOM extension         |
 
 ## 3. Scope and priorities
 
-- **P0** — Usage fetch/parse for paid windows, floating widget, popup,
+- **P0** — Shorts hiding (feed, shelves, guide, `/shorts/` block notice),
+  watch-page playlist-param strip, quick-actions panel, popup toggles,
   MV2+MV3 builds.
-- **P1** — Multi-org resolution, free-account notice, landing site.
+- **P1** — Landing site, release automation, install scripts.
 
 ## 4. Functional requirements
 
@@ -52,22 +54,23 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 5. User journeys
 
-### Journey A — Glance at usage
+### Journey A — Browse without Shorts
 
-1. Open youtube.com → widget pill shows `YouTube · NN%`.
-2. Click pill → panel lists 5-hour and weekly windows with reset times.
+1. Open youtube.com → Shorts shelves and items never render.
+2. Click a `/shorts/` link → full-screen block notice with "Back to YouTube".
 
-### Journey B — Free account
+### Journey B — Watch with quick actions
 
-1. Widget shows `YouTube · n/a`; panel explains usage stats aren't
-   reported for the account.
+1. Open a watch URL carrying `?list=…&index=…` → params stripped in place.
+2. Quick actions panel under the player → Not interested / Save to Watch
+   Later drive YouTube's own menus.
 
 ## 6. Application surface
 
-| Surface            | Purpose                                  |
-| ------------------ | ---------------------------------------- |
-| `packages/extensions/browsers` | MV2+MV3 extension: background, content widget, popup |
-| `packages/landing` | Next.js static site → GitHub Pages       |
+| Surface                       | Purpose                                            |
+| ----------------------------- | -------------------------------------------------- |
+| `packages/extensions/browsers`| MV2+MV3 extension: content script + popup          |
+| `packages/landing`            | Next.js static site → GitHub Pages                 |
 
 ## 7. Technical architecture
 
@@ -75,9 +78,9 @@ See [`04-architecture.md`](04-architecture.md) and [`architecture.md`](architect
 
 ## 8. Current implementation status
 
-Extension implemented with multi-org fallback, envelope unwrapping, field
-aliases, detailed parse diagnostics, and a graceful free-account notice;
-32 tests pass; landing site deployed.
+Extension implemented: Shorts sweep + block notice, playlist-param strip,
+quick-actions panel with both actions, popup toggles; vitest coverage on all
+lib modules; landing site with downloads page.
 
 ## 9. Non-functional requirements
 

@@ -24,26 +24,23 @@
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="2.80s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="254" fill="#9ca3af">Youtube usage widget</text>
+    <text x="44" y="254" fill="#9ca3af">Shorts</text>
+    <text x="140" y="254" fill="#7dd3a8">hidden — shelves, rail items, /shorts/ notice</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="3.35s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="286" fill="#e8834a">5h session</text>
-    <rect x="150" y="270" width="180" height="16" rx="8" fill="#3a241a"/>
-    <rect x="150" y="270" width="132" height="16" rx="8" fill="#e8834a"/>
+    <text x="44" y="298" fill="#9ca3af">watch?v=…&amp;list=PL…</text>
+    <text x="300" y="298" fill="#7dd3a8">?list stripped · quick actions injected</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="3.90s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="330" fill="#9ca3af">weekly</text>
-    <rect x="110" y="314" width="180" height="16" rx="8" fill="#3a241a"/>
-    <rect x="110" y="314" width="96" height="16" rx="8" fill="#b06a45"/>
+    <text x="44" y="342" fill="#9ca3af">quick actions</text>
+    <text x="200" y="342" fill="#e8834a">Not interested</text>
+    <text x="360" y="342" fill="#9ca3af">·</text>
+    <text x="380" y="342" fill="#b06a45">Save to Watch Later</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" begin="4.45s" dur="0.25s" fill="freeze"/>
-    <text x="44" y="390" fill="#7dd3a8">resets in 3h 12m · fetched live from youtube.com</text>
-  </g>
-  <g opacity="0">
-    <animate attributeName="opacity" from="0" to="1" begin="5.00s" dur="0.25s" fill="freeze"/>
     <text x="44" y="446"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">█</tspan></text>
   </g>
 </svg>

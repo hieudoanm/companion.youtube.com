@@ -2,26 +2,24 @@
 
 ## Functional requirements
 
-- **FR-1** Fetch usage windows from the Claude usage endpoint and render
-  utilization percentages with reset times in an on-page widget.
-- **FR-2** Floating pill (`Claude · NN%`) that expands to a panel; popup
-  shows the same data.
-- **FR-3** Multi-org accounts: resolve the org whose `capabilities`
-  include `"chat"` (API-console orgs return all-null windows); fall back
-  to the `lastActiveOrg` cookie.
-- **FR-4** Tolerant parsing: envelope unwrapping (`data`/`usage`/…),
-  field aliases (`percent`/`percentage`, `resetsAt`/`reset_at`),
-  alternate window names.
-- **FR-5** Free accounts (all-null windows) get a graceful notice —
-  "Usage stats are not available for this account" — not an error.
-- **FR-6** Detailed diagnostics on unexpected shapes (top-level keys,
-  per-window inner keys, org capabilities tried) for debugging.
-- **FR-7** MV2 (Firefox/legacy) + MV3 (Chromium) builds from one source.
-- **FR-8** Landing site with downloads page → GitHub Pages.
+| ID   | Requirement                                                                 |
+| ---- | --------------------------------------------------------------------------- |
+| FR-1 | Hide every feed/grid item whose anchor href targets `/shorts/`             |
+| FR-2 | Hide standalone Shorts shelves (`ytd-reel-shelf-renderer`) and guide entries |
+| FR-3 | On direct `/shorts/*` navigation show a blocking notice with a way back    |
+| FR-4 | On `/watch` pages remove `list` and `index` query params without reload    |
+| FR-5 | Inject a Quick actions section under the watch-page player                 |
+| FR-6 | "Not interested" drives YouTube's More-actions → Not interested menu       |
+| FR-7 | "Save to Watch Later" drives YouTube's Save → Watch later menu             |
+| FR-8 | Per-feature toggles persisted in `storage.sync`, applied live              |
+| FR-9 | MV2 (Firefox) and MV3 (Chromium) builds from one source                    |
 
 ## Non-functional requirements
 
-- **NFR-1** Content script + widget use Shadow DOM; no style leakage.
-- **NFR-2** `pnpm typecheck`/`lint`/`test`/`build` green; extension
-  `make build`/`package` produce both manifests.
-- **NFR-3** Read-only API usage; tokens come from the user's own session.
+| ID    | Requirement                                                          |
+| ----- | -------------------------------------------------------------------- |
+| NFR-1 | No network requests beyond extension assets; no telemetry            |
+| NFR-2 | Host permissions limited to youtube.com hosts                        |
+| NFR-3 | Sweeps must be idempotent and cheap under YouTube's MutationObserver volume |
+| NFR-4 | Injected UI must not depend on or leak into page CSS (shadow DOM)    |
+| NFR-5 | Works across YouTube SPA navigations (`yt-navigate-finish`, popstate)|

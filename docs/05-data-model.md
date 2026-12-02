@@ -1,12 +1,43 @@
-# 05 — Data Model
+# 05 — Data model
 
-- **Usage windows** — `{ utilization, resets_at }` per window key
-  (`five_hour`, `seven_day`, `seven_day_opus`, `seven_day_sonnet`, …).
-  Recognized keys are mapped to display windows; unknown keys are ignored.
-- **Org candidates** — ordered list from `/api/organizations`:
-  `chat`-capable org → `lastActiveOrg` cookie → declaration order.
-- **`UsageResult`** — discriminated outcome: `usage` (windows),
-  `notice` (unavailable-for-account message), or `error` (stage:
-  fetch/parse + diagnostics).
-- **Storage** — `storage.sync` for user settings (e.g. enabled toggle);
-  no tokens persisted by the extension.
+The extension stores no user data beyond two boolean preferences.
+
+## Storage (`chrome.storage.sync`)
+
+| Key           | Type    | Default | Effect                                        |
+| ------------- | ------- | ------- | --------------------------------------------- |
+| `hideShorts`  | boolean | `true`  | Sweep Shorts + show `/shorts/` block notice   |
+| `watchTools`  | boolean | `true`  | Strip playlist params + inject quick actions  |
+
+Reads treat anything `!== false` as enabled, so missing keys default on.
+
+## Page kinds (`pageKind(url)`)
+
+| Kind     | Match                                  | Behaviour                              |
+| -------- | -------------------------------------- | -------------------------------------- |
+| `shorts` | pathname `/shorts` or `/shorts/*`      | Block notice (when hideShorts on)      |
+| `watch`  | pathname `/watch`                      | Param strip + quick actions injection  |
+| `other`  | everything else                        | Shorts sweep only                      |
+
+## DOM contracts (YouTube custom elements)
+
+Selectors the extension depends on — all verified against current markup:
+
+- Watch anchors: `ytd-watch-flexy #below`, `#player`,
+  `ytd-watch-metadata`, `ytd-watch-flexy` (insertion fallbacks, in order).
+- Action buttons: `#actions`, `#top-level-buttons-computed`,
+  `ytd-watch-metadata` → `button`/`yt-icon-button`/`yt-button-renderer`.
+- Overflow menu: `ytd-menu-popup-renderer` containing
+  `ytd-menu-service-item-renderer` or `yt-list-item-view-model`.
+- Shorts items: `ITEM_SELECTOR` in `lib/shorts.ts` (rich/grid/reel/playlist/
+  compact/video renderers, guide entries, chip-cloud chips, reel shelves).
+- Shorts links: `a[href^="/shorts"]` + absolute variants for
+  `youtube.com`/`www.`/`m.` hosts.
+
+## Message contract
+
+`GET_STATE_ACTION` (`'YOUTUBE_COMPANION_STATE'`) → `CompanionState`:
+
+```ts
+{ hideShorts: boolean; watchTools: boolean; page: 'shorts' | 'watch' | 'other' | null }
+```

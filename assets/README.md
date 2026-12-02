@@ -29,10 +29,13 @@ installed.
 ## Content rules
 
 - `demo.svg`/`terminal.svg` show the real install flow: `install.sh` →
-  `youtube-companion-v3.zip` → `chrome://extensions` → usage widget bars
-  (5h session, weekly). Keep demo text matching actual behaviour.
-- Palette: coral/amber YouTube-ish accents (`#e8834a`, `#d97757`,
-  `#a84e32`) on the dark terminal theme (`#0b0b0b` bg, `#141414` window,
-  `#ff8a5c` prompt, `#7dd3a8` success).
+  `youtube-companion-v3.zip` → `chrome://extensions` → Shorts hidden +
+  watch-page quick actions. Keep demo text matching actual behaviour.
+- Palette: red YouTube accents (`#ff3b30`, `#e62117`, `#b31217`) on the dark
+  terminal theme (`#0b0b0b` bg, `#141414` window, `#ff8a5c` prompt,
+  `#7dd3a8` success).
 - `og.svg` is 1280x640; `logo.svg` is a 420x420 rounded mark used as the
-  site favicon/logo.
+  site favicon/logo. The mark is a white play triangle on the red gradient.
+- Extension icons (`packages/extensions/browsers/public/icons/`) render the
+  same mark — regenerate PNGs from `icon.svg` with `rsvg-convert` when it
+  changes.

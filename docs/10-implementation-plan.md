@@ -1,15 +1,31 @@
-# 10 — Implementation Plan
+# 10 — Implementation plan
 
-Delivered phases:
+## Phase 1 — Shorts hiding ✅
 
-1. **Widget MVP** — content script, Shadow-DOM pill/panel, popup, usage
-   fetch for the standard window schema.
-2. **Dual manifests** — webpack MV2 + MV3 builds and packaging.
-3. **Robustness** — multi-org resolution, envelope unwrapping, field
-   aliases, diagnostic parse errors.
-4. **Free accounts** — all-null detection → graceful notice across widget
-   and popup.
-5. **Landing** — Next.js static site + downloads page → GitHub Pages.
+- `lib/pages.ts` URL helpers, `lib/shorts.ts` sweeper, content-script wiring,
+  block notice, popup toggle.
 
-Future candidates: per-window detail expansion, reset-time notifications,
-additional Claude surfaces (if/when APIs expose them).
+## Phase 2 — Watch-page tools ✅
+
+- `stripPlaylistParams` + `injectQuickActions` shadow-DOM panel,
+  `triggerNotInterested` / `triggerSaveToWatchLater` menu drivers.
+
+## Phase 3 — Scaffolding ✅
+
+- Root configs (turbo, pnpm workspace, prettier, commitlint, renovate),
+  Husky hooks, `.github` workflows + templates, `assets/` branding pipeline,
+  `scripts/install*.sh`, `packages/landing` static site, `docs/` spec.
+
+## Phase 4 — Release automation ✅
+
+- CI: extension quality → build → `latest` GitHub release; landing build →
+  Pages deploy on `master`.
+
+## Known limitations / future work
+
+- Selector drift: YouTube renames custom elements and menu labels
+  periodically — `ITEM_SELECTOR`, `MENU_ITEM_SELECTOR`, and
+  `ACTION_BUTTON_SELECTOR` are the maintenance points.
+- Shorts inside iframe embeds are out of scope (content script does not
+  run there).
+- "Not interested" submits YouTube's standard feedback; there is no undo.

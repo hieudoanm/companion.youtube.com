@@ -1,20 +1,42 @@
-# 06 — API Specification
+# 06 — API specification
 
-## Claude usage API (consumed, not owned)
+The extension exposes no network API. Its "API" is the internal message and
+storage contract between content script and popup.
 
-- `GET /api/organizations` — list orgs; each has `uuid`/`id` and
-  `capabilities`.
-- `GET /api/organizations/{org}/usage` — returns the window schema;
-  paid plans populate `utilization`/`resets_at`, free plans return the
-  all-null template.
+## Messages (`chrome.runtime`)
 
-## Extension message contract (`lib/messages.ts`)
+### `GET_STATE_ACTION` — content → popup query
 
-- Content → background/popup: usage refresh requests.
-- `UsageResponse`: `{ usage?: windows, notice?: string, error?: {stage,
-  status?, message} }`.
+Request: `{ action: 'YOUTUBE_COMPANION_STATE' }`
 
-## Errors
+Response `CompanionState`:
 
-`UsageError.stage` distinguishes `fetch` vs `parse`; parse errors embed a
-shape summary (top-level keys, per-window inner shape, org capabilities).
+```json
+{
+  "hideShorts": true,
+  "watchTools": true,
+  "page": "watch"
+}
+```
+
+`page` is `null` when the sender isn't a recognized YouTube page kind.
+
+## Storage schema (`chrome.storage.sync`)
+
+```json
+{ "hideShorts": true, "watchTools": true }
+```
+
+Both optional; absent ⇒ enabled. Written only by the popup.
+
+## DOM-level "API" — YouTube surfaces consumed
+
+| Surface | Use |
+| --- | --- |
+| `ytd-menu-popup-renderer` items | Source of truth for Not interested / Watch later clicks |
+| `#actions` / `#top-level-buttons-computed` buttons | More-actions and Save triggers |
+| `history.replaceState` | Playlist-param stripping without reload |
+| `yt-navigate-finish` event + `popstate` | SPA navigation signals |
+
+No YouTube internal (Polymer) APIs are called — all interaction goes through
+real DOM elements so YouTube's own handlers perform the actions.

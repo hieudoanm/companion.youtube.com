@@ -1,0 +1,113 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import type { FC, ReactNode } from 'react';
+import Footer from '@/components/molecules/Footer';
+import Navbar from '@/components/molecules/Navbar';
+import './globals.css';
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('youtube-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'youtube-dark':'youtube';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+
+const inter = Inter({ subsets: ['latin'] });
+
+const GITHUB = 'https://github.com/hieudoanm/youtube.com';
+const BASE = process.env.NODE_ENV === 'production' ? '/youtube.com' : '';
+// next/image with unoptimized does not apply basePath — mirror next.config.ts.
+const LOGO =
+  process.env.NODE_ENV === 'production'
+    ? '/youtube.com/logo.svg'
+    : '/logo.svg';
+
+const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
+
+const DESCRIPTION =
+  'YouTube Companion Widget — a free, open-source browser extension that shows your YouTube plan usage (5-hour session and weekly windows) in a floating widget on youtube.com. Manifest V2 and V3 builds for Chromium and Firefox.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://hieudoanm.github.io/youtube.com/'),
+  title: {
+    default: 'youtube.com — YouTube Companion Widget',
+    template: '%s — youtube.com',
+  },
+  description: DESCRIPTION,
+  keywords: [
+    'Youtube',
+    'youtube.com',
+    'Youtube usage',
+    'Youtube plan limits',
+    'Youtube code usage',
+    'browser extension',
+  ],
+  authors: [{ name: 'Hieu Doan', url: 'https://hieudoanm.github.io' }],
+  category: 'personal',
+  openGraph: {
+    siteName: 'youtube.com',
+    type: 'website',
+    title: 'youtube.com — YouTube Companion Widget',
+    description: DESCRIPTION,
+    url: 'https://hieudoanm.github.io/youtube.com/',
+    images: ['/og.png'],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' },
+    ],
+  },
+};
+
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'youtube.com',
+      url: 'https://hieudoanm.github.io/youtube.com/',
+      description: DESCRIPTION,
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'YouTube Companion Widget',
+      applicationCategory: 'BrowserApplication',
+      operatingSystem: 'Chrome, Edge, Firefox',
+      description:
+        'Open-source browser extension that shows your YouTube plan usage — 5-hour session and weekly windows — in a floating widget on youtube.com.',
+      codeRepository: 'https://github.com/hieudoanm/youtube.com',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+};
+
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+const RootLayout: FC<RootLayoutProps> = ({ children }) => (
+  <html
+    lang="en"
+    data-theme="youtube"
+    suppressHydrationWarning
+    className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
+    <body className="bg-base-100 text-base-content m-0 leading-relaxed">
+      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
+      <Navbar
+        name="youtube.com"
+        logoSrc={LOGO}
+        links={NAV_LINKS}
+        githubUrl={GITHUB}
+      />
+      {children}
+      <Footer
+        name="youtube.com"
+        tagline="YouTube Companion Widget · MIT licensed"
+        githubUrl={GITHUB}
+      />
+    </body>
+  </html>
+);
+
+export default RootLayout;

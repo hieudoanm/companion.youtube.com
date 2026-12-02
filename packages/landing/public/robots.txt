@@ -1,0 +1,33 @@
+# All crawlers — search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+
+# Explicitly welcome major AI crawlers.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: YouTubeBot
+Allow: /
+
+User-agent: YouTube-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://hieudoanm.github.io/youtube.com/sitemap.xml

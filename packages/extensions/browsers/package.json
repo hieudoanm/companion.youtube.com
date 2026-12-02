@@ -2,7 +2,7 @@
   "name": "@youtube/browser",
   "version": "0.0.1",
   "private": true,
-  "description": "YouTube companion browser extension - floating widget on youtube.com showing plan usage (5-hour session and weekly windows) from the same-origin usage API.",
+  "description": "YouTube Companion browser extension - hides Shorts everywhere and adds watch-page quick actions (playlist-param cleanup, Not interested, Save to Watch Later).",
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/hieudoanm/youtube.com.git"
@@ -61,9 +61,9 @@
     "webpack-cli": "7.3.1"
   },
   "keywords": [
-    "Youtube",
-    "Youtube-ai",
-    "usage",
+    "youtube",
+    "youtube-companion",
+    "shorts-blocker",
     "browser-extension",
     "manifest-v3"
   ]

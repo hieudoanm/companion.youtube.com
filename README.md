@@ -1,15 +1,30 @@
 # youtube.com tools
 
-Browser extension for [youtube.com](https://youtube.com) that shows your YouTube
-plan usage (5-hour session and weekly windows) in a floating widget.
+Browser extension for [youtube.com](https://youtube.com) — **YouTube
+Companion** hides Shorts everywhere and adds watch-page quick actions.
+
+## What it does
+
+- **Hide Shorts** — removes Shorts shelves, rail items, and guide entries on
+  every YouTube page; opening a `/shorts/` link shows a block notice instead.
+- **Watch page tools** — strips `?list=`/`?index=` playlist params from watch
+  URLs and injects a *Quick actions* section under the player with
+  **Not interested** (drives YouTube's own feedback menu) and
+  **Save to Watch Later**.
+- Everything runs locally in the content script — no accounts, no telemetry,
+  no data leaving the browser.
 
 ## Repository layout
 
 ```text
 youtube.com/
-└── packages/
-    └── extensions/
-        └── browsers/  # Browser extension (MV2 + MV3) — usage widget on youtube.com
+├── packages/
+│   ├── extensions/
+│   │   └── browsers/  # Browser extension (MV2 + MV3) — content script + popup
+│   └── landing/       # Next.js static site — home, /downloads → GitHub Pages
+├── assets/            # branding SVGs + generated PNGs + demo media
+├── docs/              # product spec (numbered chapters)
+└── scripts/           # install.sh / install-local.sh for the extension
 ```
 
 ## Getting started
@@ -18,10 +33,19 @@ youtube.com/
 pnpm install
 pnpm --filter @youtube/browser build    # extension → dist/v2 + dist/v3
 pnpm --filter @youtube/browser package  # also produces download/*.zip + *.xpi + *.crx
+pnpm --filter @youtube/landing dev      # landing site on :3000
 ```
 
 Load `packages/extensions/browsers/dist/v3` via `chrome://extensions` →
-Load unpacked, then open youtube.com — the usage widget appears top-right.
+Load unpacked, then open youtube.com — Shorts shelves disappear and watch
+pages get the Quick actions row.
+
+## Install scripts
+
+```bash
+./scripts/install.sh [--chrome|--firefox|--legacy|--all] [DEST]        # release artifacts
+./scripts/install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]  # build from this checkout
+```
 
 ## Validation
 

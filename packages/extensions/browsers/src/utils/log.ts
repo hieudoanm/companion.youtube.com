@@ -20,9 +20,9 @@ const bindLevel = (
 ): ((...args: unknown[]) => void) => {
   return (...args: unknown[]) => {
     if (prefix) {
-      console[level]('[CLAUDE]', timestamp(), prefix, ...args);
+      console[level]('[YOUTUBE]', timestamp(), prefix, ...args);
     } else {
-      console[level]('[CLAUDE]', timestamp(), ...args);
+      console[level]('[YOUTUBE]', timestamp(), ...args);
     }
   };
 };

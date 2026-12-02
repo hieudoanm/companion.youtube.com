@@ -1,17 +1,21 @@
 # @youtube/browser
 
-YouTube companion browser extension — a floating widget on youtube.com that shows
-your plan usage (5-hour session and weekly windows) fetched live from the
-same-origin usage API.
+YouTube Companion browser extension — hides Shorts everywhere on youtube.com
+and adds watch-page quick actions (playlist-param cleanup, Not interested,
+Save to Watch Later).
 
 ## Features
 
-- Pill widget pinned to the **top-right** of every youtube.com page
-- Click to expand: per-window percentage, progress bar, and reset countdown
-- Auto-refresh every 5 minutes + on tab focus; manual refresh in the popup
-- Popup shows full usage details and an enable/disable toggle
-- Manifest V3 (Chromium) + V2 (Firefox) built from one source
-- No tracking, no external requests — same-origin API calls only
+- **Hide Shorts** — sweeps feed items, shelves, and guide entries that link
+  to `/shorts/`; direct Shorts visits show a block notice with a way back.
+- **Playlist cleanup** — `?list=`/`?index=` params are stripped from watch
+  URLs via `history.replaceState` (no reload, back button preserved).
+- **Quick actions** — a shadow-DOM section injected under the watch-page
+  player: _Not interested_ drives YouTube's own "More actions" menu, and
+  _Save to Watch Later_ drives the Save menu.
+- Popup with per-feature toggles (`storage.sync`) and active-page status.
+- Manifest V3 (Chromium) + V2 (Firefox) built from one source.
+- No tracking, no external requests — DOM-only, same-origin.
 
 ## Development
 

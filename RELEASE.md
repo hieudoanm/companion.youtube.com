@@ -1,9 +1,15 @@
-## YouTube Companion Widget — latest build
+## YouTube Companion — latest build
 
-A free, open-source browser extension that shows your YouTube plan usage —
-the 5-hour session window and the weekly allowance — in a floating widget
-on youtube.com, fetched live from the same-origin usage API. No account, no
-telemetry, no data leaving your browser.
+A free, open-source browser extension that cleans up youtube.com:
+
+- **Hide Shorts** — Shorts shelves, rail items, and guide entries are removed
+  on every page; `/shorts/` links show a block notice instead.
+- **Watch page tools** — `?list=`/`?index=` playlist params are stripped from
+  watch URLs, and a *Quick actions* section appears under the player with
+  **Not interested** and **Save to Watch Later** shortcuts that drive
+  YouTube's own menus.
+
+No account, no telemetry, no data leaving your browser.
 
 ### Downloads
 

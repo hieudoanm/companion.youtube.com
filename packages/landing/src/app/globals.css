@@ -13,9 +13,9 @@
   --color-base-200: oklch(98% 0.001 60);
   --color-base-300: oklch(95% 0.002 60);
   --color-base-content: oklch(22% 0.01 55);
-  --color-primary: #d97757;
+  --color-primary: #d50000;
   --color-primary-content: #ffffff;
-  --color-secondary: #9a3412;
+  --color-secondary: #a30000;
   --color-secondary-content: #ffffff;
   --color-accent: #b45309;
   --color-accent-content: #ffffff;
@@ -48,10 +48,10 @@
   --color-base-200: #221b17;
   --color-base-300: #3a2f28;
   --color-base-content: #f3ede8;
-  --color-primary: #e8956d;
-  --color-primary-content: #1c120c;
-  --color-secondary: #f0b27a;
-  --color-secondary-content: #2a1608;
+  --color-primary: #ff4d4d;
+  --color-primary-content: #2a0505;
+  --color-secondary: #ff8a80;
+  --color-secondary-content: #2a0505;
   --color-accent: #fbbf24;
   --color-accent-content: #2a1608;
   --color-neutral: oklch(14% 0.005 55);

@@ -6,11 +6,11 @@ import Hero from '@/components/molecules/Hero';
 import SectionHead from '@/components/molecules/SectionHead';
 import {
   PiBrowser,
-  PiChartLine,
-  PiClock,
+  PiEyeSlash,
   PiGithubLogo,
+  PiListPlus,
   PiShieldCheck,
-  PiSidebarSimple,
+  PiVideoCamera,
 } from 'react-icons/pi';
 
 export const metadata: Metadata = {
@@ -22,24 +22,24 @@ const EXTENSION = `${GITHUB}/tree/master/packages/extensions/browsers`;
 
 const FEATURES = [
   {
-    icon: PiSidebarSimple,
-    title: 'Floating usage widget',
-    body: 'A small widget pinned to the corner of youtube.com shows your current plan usage at a glance — no tab-switching, no guesswork.',
+    icon: PiEyeSlash,
+    title: 'Hide Shorts everywhere',
+    body: 'Shorts shelves, rail items, and guide entries are removed on every YouTube page. Opening a /shorts/ link shows a block notice instead — no more accidental doomscrolling.',
   },
   {
-    icon: PiClock,
-    title: 'Both windows tracked',
-    body: 'The 5-hour session limit and the weekly allowance are separate buckets. The widget surfaces both so you know which one is actually constraining you.',
+    icon: PiListPlus,
+    title: 'Quick actions under the video',
+    body: 'A Quick actions row appears under the watch-page player with Not interested and Save to Watch Later — one click instead of digging through menus.',
   },
   {
-    icon: PiChartLine,
-    title: 'Usage over time',
-    body: 'See how your consumption moves through the day — spot the hours when the session window resets and plan heavy tasks around it.',
+    icon: PiVideoCamera,
+    title: 'Playlist params stripped',
+    body: 'Watch URLs arrive clean: ?list= and ?index= params are removed the moment you open a video, so YouTube stops queuing the next autoplay item.',
   },
   {
     icon: PiShieldCheck,
     title: 'Local-only, minimal permissions',
-    body: 'The extension only runs on youtube.com, reads the usage data the page already loads, and asks for the minimum permissions. Open source — audit it yourself.',
+    body: 'The extension only runs on youtube.com, works entirely in the page DOM, and asks for the minimum permissions. Open source — audit it yourself.',
   },
 ];
 
@@ -51,13 +51,13 @@ const STEPS = [
   },
   {
     title: 'Open youtube.com',
-    body: 'The content script detects the usage payload the app already fetches and renders the widget — nothing extra is requested from Anthropic.',
-    snippet: 'content script → usage payload → widget',
+    body: 'The content script sweeps Shorts shelves and links on every page, and watches for SPA navigations so it keeps working as you browse.',
+    snippet: 'content script → sweepShorts() → hidden',
   },
   {
-    title: 'Glance, plan, chat',
-    body: 'Session window at 90%? Time to wrap up or wait for the reset. Weekly window healthy? Go ahead and start that long refactor.',
-    snippet: '5h session · weekly window · reset timers',
+    title: 'Watch a video',
+    body: 'Playlist params are stripped from the URL and the Quick actions section appears under the player — Not interested and Save to Watch Later drive YouTube’s own menus.',
+    snippet: '?list=…&index=… → stripped · quick actions → injected',
   },
 ];
 
@@ -79,18 +79,18 @@ const StepCard: FC<{ step: (typeof STEPS)[number]; index: number }> = ({
   </article>
 );
 
-const WidgetCard: FC = () => (
+const QuickActionsCard: FC = () => (
   <div className="border-base-300 bg-base-100 mx-auto w-full max-w-sm rounded-2xl border shadow-xl">
     <div className="border-base-300 flex items-center gap-4 border-b px-5 py-4">
       <div className="bg-primary/10 text-primary flex h-12 w-12 items-center justify-center rounded-lg">
-        <PiChartLine className="h-6 w-6" />
+        <PiEyeSlash className="h-6 w-6" />
       </div>
       <div className="min-w-0">
         <p className="text-base-content m-0 truncate text-base font-bold">
           YouTube Companion
         </p>
         <p className="text-base-content/50 m-0 truncate font-mono text-xs">
-          widget · youtube.com
+          quick actions · watch page
         </p>
       </div>
       <a
@@ -101,31 +101,28 @@ const WidgetCard: FC = () => (
     </div>
     <div className="divide-base-300 divide-y">
       <div className="px-5 py-3">
-        <div className="mb-1.5 flex items-center justify-between">
-          <span className="text-base-content/70 text-sm">5-hour session</span>
-          <span className="text-base-content text-sm font-semibold tabular-nums">
-            62%
+        <p className="text-base-content/50 mb-2 mt-0 text-xs">
+          youtube.com/watch?v=… — playlist params stripped
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <span className="border-base-300 bg-base-200 text-base-content/80 rounded-full border px-3 py-1.5 text-xs font-medium">
+            Not interested
+          </span>
+          <span className="border-base-300 bg-base-200 text-base-content/80 rounded-full border px-3 py-1.5 text-xs font-medium">
+            Save to Watch Later
           </span>
         </div>
-        <div className="bg-base-200 h-2 overflow-hidden rounded-full">
-          <div className="bg-primary h-full w-[62%] rounded-full" />
-        </div>
-        <p className="text-base-content/50 mt-1.5 mb-0 text-xs">
-          resets in 1h 42m
-        </p>
       </div>
       <div className="px-5 py-3">
         <div className="mb-1.5 flex items-center justify-between">
-          <span className="text-base-content/70 text-sm">Weekly window</span>
-          <span className="text-base-content text-sm font-semibold tabular-nums">
-            34%
-          </span>
+          <span className="text-base-content/70 text-sm">Shorts shelf</span>
+          <span className="text-success text-sm font-semibold">hidden</span>
         </div>
         <div className="bg-base-200 h-2 overflow-hidden rounded-full">
-          <div className="bg-secondary h-full w-[34%] rounded-full" />
+          <div className="bg-error h-full w-full rounded-full opacity-40" />
         </div>
         <p className="text-base-content/50 mt-1.5 mb-0 text-xs">
-          resets in 4d 6h
+          removed on every page
         </p>
       </div>
       <div className="flex items-center gap-3 px-5 py-3">
@@ -144,8 +141,8 @@ const WidgetCard: FC = () => (
 const HomePage: NextPage = () => (
   <main>
     <Hero
-      title="Know your YouTube limits before you hit them."
-      description="YouTube Companion Widget is a free, open-source browser extension that shows your YouTube plan usage — the 5-hour session window and the weekly allowance — in a floating widget on youtube.com."
+      title="YouTube, minus the Shorts."
+      description="YouTube Companion is a free, open-source browser extension that hides Shorts everywhere and adds quick actions under every video — Not interested and Save to Watch Later, one click away."
       primary={{ label: 'Download the extension', href: '/downloads/' }}
       secondary={{ label: 'View source', href: GITHUB, external: true }}
       stats={[
@@ -153,14 +150,14 @@ const HomePage: NextPage = () => (
         { value: '2', label: 'browser families' },
         { value: 'MIT', label: 'open source' },
       ]}>
-      <WidgetCard />
+      <QuickActionsCard />
     </Hero>
 
     <section id="features" className="bg-base-200 py-20">
       <div className="mx-auto w-full max-w-6xl px-5">
         <Features
           title="What it does"
-          description="One widget, two numbers that matter — how much of your session and weekly YouTube allowance is left."
+          description="Two jobs: keep Shorts out of your way, and put the actions you actually use one click under the video."
           features={FEATURES}
         />
       </div>
@@ -170,7 +167,7 @@ const HomePage: NextPage = () => (
       <div className="mx-auto w-full max-w-6xl px-5">
         <SectionHead
           title="How it works"
-          description="The extension piggybacks on data youtube.com already loads — no extra requests, no accounts."
+          description="A content script on youtube.com does the work — no accounts, no servers, no extra requests."
         />
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((step, i) => (
@@ -190,8 +187,8 @@ const HomePage: NextPage = () => (
             Open source, hackable
           </h3>
           <p className="text-base-content/60 mx-auto mb-4 max-w-md text-sm">
-            TypeScript end to end — content script, background worker, and a
-            widget renderer. Issues and pull requests welcome.
+            TypeScript end to end — content script, DOM sweepers, and a
+            shadow-DOM quick-actions panel. Issues and pull requests welcome.
           </p>
           <a
             href={EXTENSION}
@@ -205,8 +202,8 @@ const HomePage: NextPage = () => (
     </section>
 
     <CTA
-      title="Stop guessing at your limits."
-      description="Install YouTube Companion Widget and the next time you open youtube.com, your remaining allowance is already on screen."
+      title="Declutter YouTube."
+      description="Install YouTube Companion and the next time you open youtube.com, Shorts are gone and the actions you want are already under the video."
       primary={{ label: 'Get the extension', href: '/downloads/' }}
       secondary={{ label: 'View source', href: GITHUB, external: true }}
     />

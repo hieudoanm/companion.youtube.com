@@ -1,6 +1,7 @@
 # AGENTS.md — youtube.com
 
-Browser extension for YouTube plan usage tracking.
+Browser extension for YouTube — hides Shorts everywhere and adds watch-page
+quick actions (playlist-param cleanup, Not interested, Save to Watch Later).
 
 ## Structure
 
@@ -8,7 +9,7 @@ Browser extension for YouTube plan usage tracking.
 youtube.com/
 ├── packages/
 │   ├── extensions/
-│   │   └── browsers/  # Browser extension (MV2 + MV3) — usage widget on youtube.com
+│   │   └── browsers/  # Browser extension (MV2 + MV3) — Shorts blocker + watch tools
 │   └── landing/       # Next.js static-export site → GitHub Pages
 ├── assets/            # branding SVGs + generated PNGs + demo media
 ├── scripts/           # install.sh / install-local.sh for the extension

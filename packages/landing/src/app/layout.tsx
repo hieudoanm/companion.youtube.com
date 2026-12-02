@@ -20,21 +20,20 @@ const LOGO =
 const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
 
 const DESCRIPTION =
-  'YouTube Companion Widget — a free, open-source browser extension that shows your YouTube plan usage (5-hour session and weekly windows) in a floating widget on youtube.com. Manifest V2 and V3 builds for Chromium and Firefox.';
+  'YouTube Companion — a free, open-source browser extension that hides YouTube Shorts everywhere and adds watch-page quick actions (Not interested, Save to Watch Later) plus playlist-param cleanup. Manifest V2 and V3 builds for Chromium and Firefox.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/youtube.com/'),
   title: {
-    default: 'youtube.com — YouTube Companion Widget',
+    default: 'youtube.com — YouTube Companion',
     template: '%s — youtube.com',
   },
   description: DESCRIPTION,
   keywords: [
     'Youtube',
     'youtube.com',
-    'Youtube usage',
-    'Youtube plan limits',
-    'Youtube code usage',
+    'Youtube Shorts blocker',
+    'hide Youtube Shorts',
     'browser extension',
   ],
   authors: [{ name: 'Hieu Doan', url: 'https://hieudoanm.github.io' }],
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'youtube.com',
     type: 'website',
-    title: 'youtube.com — YouTube Companion Widget',
+    title: 'youtube.com — YouTube Companion',
     description: DESCRIPTION,
     url: 'https://hieudoanm.github.io/youtube.com/',
     images: ['/og.png'],
@@ -67,11 +66,11 @@ const JSON_LD = {
     },
     {
       '@type': 'WebApplication',
-      name: 'YouTube Companion Widget',
+      name: 'YouTube Companion',
       applicationCategory: 'BrowserApplication',
       operatingSystem: 'Chrome, Edge, Firefox',
       description:
-        'Open-source browser extension that shows your YouTube plan usage — 5-hour session and weekly windows — in a floating widget on youtube.com.',
+        'Open-source browser extension that hides YouTube Shorts everywhere and adds watch-page quick actions — Not interested, Save to Watch Later — plus playlist-param cleanup.',
       codeRepository: 'https://github.com/hieudoanm/youtube.com',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
@@ -103,7 +102,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
       {children}
       <Footer
         name="youtube.com"
-        tagline="YouTube Companion Widget · MIT licensed"
+        tagline="YouTube Companion · MIT licensed"
         githubUrl={GITHUB}
       />
     </body>

@@ -1,0 +1,16 @@
+node_modules/
+vendor/
+pnpm-lock.yaml
+dist/
+coverage/
+target/
+.next/
+out/
+gen/
+test-results/
+playwright-report/
+e2e/artifacts/
+download/
+**/.intellijPlatform/
+*.tsbuildinfo
+.tracers/

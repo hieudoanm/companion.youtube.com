@@ -1,7 +1,7 @@
 {
   "name": "YouTube Companion",
   "version": "0.0.1",
-  "description": "Floating widget on youtube.com that shows your YouTube plan usage — 5-hour session and weekly windows — fetched live from the same-origin usage API.",
+  "description": "Hide YouTube Shorts everywhere and add watch-page quick actions — strips playlist params and offers Not interested / Save to Watch Later under the video.",
   "author": "Hieu Doan",
   "icons": {
     "16": "icons/16x16.png",
@@ -19,8 +19,9 @@
   "offline_enabled": true,
   "permissions": [
     "storage",
+    "https://www.youtube.com/*",
     "https://youtube.com/*",
-    "https://www.youtube.com/*"
+    "https://m.youtube.com/*"
   ],
   "browser_action": {
     "default_popup": "popup.html",
@@ -34,7 +35,11 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://youtube.com/*", "https://www.youtube.com/*"],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
       "js": ["content.js"],
       "run_at": "document_idle"
     }

@@ -63,9 +63,7 @@ export const hideElement = (el: Element): void => {
 export const sweepShorts = (root: ParentNode = document): number => {
   let hidden = 0;
 
-  const links = root.querySelectorAll<HTMLAnchorElement>(
-    SHORTS_LINK_SELECTOR
-  );
+  const links = root.querySelectorAll<HTMLAnchorElement>(SHORTS_LINK_SELECTOR);
   for (const link of links) {
     if (!isShortsHref(link.getAttribute('href'))) continue;
     const item = link.closest(ITEM_SELECTOR);

@@ -6,7 +6,7 @@ import { PiBrowser, PiDownloadSimple, PiGithubLogo } from 'react-icons/pi';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download YouTube Companion Widget — the free, open-source browser extension that shows your YouTube plan usage on youtube.com — for Chromium and Firefox.',
+    'Download YouTube Companion — the free, open-source browser extension that hides YouTube Shorts and adds watch-page quick actions — for Chromium and Firefox.',
   alternates: { canonical: '/downloads/' },
 };
 
@@ -62,12 +62,12 @@ const Downloads: FC = () => (
       <div className="mx-auto w-full max-w-6xl px-5">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
-            Download YouTube Companion Widget
+            Download YouTube Companion
           </h1>
           <p className="mt-3 text-lg text-gray-500">
-            A free, open-source browser extension that shows your YouTube plan
-            usage — the 5-hour session window and the weekly allowance — in a
-            floating widget on youtube.com.
+            A free, open-source browser extension that hides YouTube Shorts
+            everywhere and adds quick actions under every video — Not
+            interested and Save to Watch Later, one click away.
           </p>
         </div>
 

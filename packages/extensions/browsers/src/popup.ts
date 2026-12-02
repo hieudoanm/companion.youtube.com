@@ -1,17 +1,25 @@
 import {
-  ENABLED_KEY,
-  GET_USAGE_ACTION,
-  REFRESH_USAGE_ACTION,
+  GET_STATE_ACTION,
+  HIDE_SHORTS_KEY,
+  WATCH_TOOLS_KEY,
 } from './lib/messages';
-import type { UsageResponse, UsageWindow } from './lib/messages';
-import { isYouTubeUrl } from './lib/pages';
+import type { CompanionState } from './lib/messages';
+import { isYouTubeUrl, pageKind } from './lib/pages';
 
-const enabledToggle = document.getElementById(
-  'enabledToggle'
+const hideShortsToggle = document.getElementById(
+  'hideShortsToggle'
 ) as HTMLInputElement;
-const refreshBtn = document.getElementById('refreshBtn') as HTMLButtonElement;
-const summaryEl = document.getElementById('usageSummary') as HTMLDivElement;
+const watchToolsToggle = document.getElementById(
+  'watchToolsToggle'
+) as HTMLInputElement;
 const statusEl = document.getElementById('status') as HTMLParagraphElement;
+const pageEl = document.getElementById('pageKind') as HTMLSpanElement;
+
+const PAGE_LABELS: Record<string, string> = {
+  shorts: 'a Shorts page',
+  watch: 'a watch page',
+  other: 'YouTube',
+};
 
 const setStatus = (text: string, isError = false): void => {
   statusEl.textContent = text;
@@ -37,118 +45,52 @@ const sendToActiveTab = <T>(message: unknown): Promise<T | null> =>
     });
   });
 
-const barColor = (percent: number): string =>
-  percent >= 90 ? '#b3402f' : percent >= 70 ? '#c97b2d' : '#d97757';
-
-const renderWindow = (doc: Document, w: UsageWindow): HTMLElement => {
-  const row = doc.createElement('div');
-  row.className = 'usage-row';
-
-  const head = doc.createElement('div');
-  head.className = 'usage-head';
-  const label = doc.createElement('span');
-  label.className = 'usage-label';
-  label.textContent = w.label;
-  const pct = doc.createElement('span');
-  pct.className = 'usage-pct';
-  pct.textContent = `${Math.round(w.percent)}%`;
-  head.append(label, pct);
-
-  const bar = doc.createElement('div');
-  bar.className = 'bar';
-  const fill = doc.createElement('span');
-  fill.style.width = `${Math.min(100, Math.max(0, w.percent))}%`;
-  fill.style.background = barColor(w.percent);
-  bar.appendChild(fill);
-
-  row.append(head, bar);
-  if (w.resetsAt) {
-    const reset = doc.createElement('div');
-    reset.className = 'usage-reset';
-    reset.textContent = `resets ${new Date(w.resetsAt).toLocaleString()}`;
-    row.appendChild(reset);
-  }
-  return row;
-};
-
-const renderUsage = (response: UsageResponse | null): void => {
-  summaryEl.replaceChildren();
-  if (!response) {
-    const hint = document.createElement('p');
-    hint.className = 'hint';
-    hint.textContent = 'Open youtube.com to see your plan usage.';
-    summaryEl.appendChild(hint);
+const renderPage = (state: CompanionState | null, tabUrl: string | null) => {
+  if (!tabUrl || !isYouTubeUrl(tabUrl)) {
+    pageEl.textContent = 'Open youtube.com to activate.';
     return;
   }
-  if (!response.enabled) {
-    const hint = document.createElement('p');
-    hint.className = 'hint';
-    hint.textContent = 'Widget is disabled — toggle it on below.';
-    summaryEl.appendChild(hint);
+  if (!state) {
+    pageEl.textContent = 'Extension is not running on this tab.';
     return;
   }
-  if (response.notice) {
-    const hint = document.createElement('p');
-    hint.className = 'hint';
-    hint.textContent = response.notice;
-    summaryEl.appendChild(hint);
-    return;
-  }
-  if (response.error || !response.data) {
-    const hint = document.createElement('p');
-    hint.className = 'hint';
-    hint.textContent = response.detail
-      ? `Usage unavailable — ${response.detail}`
-      : 'Usage unavailable — make sure you are signed in to youtube.com.';
-    summaryEl.appendChild(hint);
-    return;
-  }
-  for (const w of response.data.windows) {
-    summaryEl.appendChild(renderWindow(document, w));
-  }
+  const kind = pageKind(tabUrl);
+  pageEl.textContent = `Active on ${PAGE_LABELS[kind] ?? 'YouTube'}.`;
 };
 
-const loadUsage = async (): Promise<void> => {
-  const result = await sendToActiveTab<UsageResponse>({
-    action: GET_USAGE_ACTION,
-  });
-  renderUsage(result);
-};
-
-const refreshUsage = async (): Promise<void> => {
-  refreshBtn.disabled = true;
-  setStatus('Refreshing…');
-  await sendToActiveTab({ action: REFRESH_USAGE_ACTION });
-  // give the content script a moment to complete the fetch
-  await new Promise((resolve) => setTimeout(resolve, 800));
-  await loadUsage();
-  setStatus('');
-  refreshBtn.disabled = false;
-};
-
-const init = async (): Promise<void> => {
-  const stored = await chrome.storage.sync.get(ENABLED_KEY);
-  enabledToggle.checked = stored[ENABLED_KEY] !== false;
-
-  enabledToggle.addEventListener('change', () => {
-    void chrome.storage.sync.set({ [ENABLED_KEY]: enabledToggle.checked });
-  });
-
-  refreshBtn.addEventListener('click', () => {
-    void refreshUsage();
-  });
-
+const loadState = async (): Promise<void> => {
   const [tab] = await chrome.tabs.query({
     active: true,
     currentWindow: true,
   });
-  if (!tab?.url || !isYouTubeUrl(tab.url)) {
-    refreshBtn.disabled = true;
-    setStatus('Open youtube.com to use this page action.');
-    renderUsage(null);
-    return;
-  }
-  await loadUsage();
+  const tabUrl = tab?.url ?? null;
+  const state = await sendToActiveTab<CompanionState>({
+    action: GET_STATE_ACTION,
+  });
+  renderPage(state, tabUrl);
+};
+
+const init = async (): Promise<void> => {
+  const stored = await chrome.storage.sync.get([
+    HIDE_SHORTS_KEY,
+    WATCH_TOOLS_KEY,
+  ]);
+  hideShortsToggle.checked = stored[HIDE_SHORTS_KEY] !== false;
+  watchToolsToggle.checked = stored[WATCH_TOOLS_KEY] !== false;
+
+  hideShortsToggle.addEventListener('change', () => {
+    void chrome.storage.sync.set({
+      [HIDE_SHORTS_KEY]: hideShortsToggle.checked,
+    });
+  });
+  watchToolsToggle.addEventListener('change', () => {
+    void chrome.storage.sync.set({
+      [WATCH_TOOLS_KEY]: watchToolsToggle.checked,
+    });
+  });
+
+  await loadState();
+  setStatus('');
 };
 
 void init();

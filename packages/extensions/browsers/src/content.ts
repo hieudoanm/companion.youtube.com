@@ -193,7 +193,8 @@ const onMessage = (
     sendResponse({
       hideShorts: state.hideShorts,
       watchTools: state.watchTools,
-      page: pageKind(location.href) === 'other' ? null : pageKind(location.href),
+      page:
+        pageKind(location.href) === 'other' ? null : pageKind(location.href),
     });
     return false;
   }

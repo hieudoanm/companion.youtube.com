@@ -39,7 +39,7 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/youtube.com` in production builds;
   `next/link` and metadata handle it automatically, raw `<img src>` paths must
   include it (see the `LOGO` constant in `layout.tsx`).
-- Theme is light/dark via `data-theme="youtube"`/`"youtube-dark"` on
+- Themes are `data-theme="youtube-light"`/`"youtube-dark"` on
   `<html>`; the init script in `layout.tsx` must stay in sync with
   `ThemeToggle`'s storage key (`youtube-theme`) and theme names.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.

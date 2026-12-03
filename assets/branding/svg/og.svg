@@ -1,23 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141414"/>
-      <stop offset="100%" stop-color="#1f1214"/>
-    </linearGradient>
-    <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F06B75"/>
-      <stop offset="55%" stop-color="#F06B75"/>
-      <stop offset="100%" stop-color="#F06B75"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E6E8ED" stroke-opacity=".045"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1E26"/>
+      <stop offset="1" stop-color="#14161B"/>
     </linearGradient>
   </defs>
+
   <rect width="1280" height="640" fill="url(#bg)"/>
-  <g transform="translate(96,124) scale(0.93)">
-    <rect x="14" y="14" width="392" height="392" rx="88" fill="url(#mark)"/>
-    <path d="M158 128 L300 210 L158 292 Z" fill="#E6E8ED"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">YOUTUBE.COM</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">HIEUDOANM.GITHUB.IO</text>
   </g>
-  <text x="530" y="290" font-family="ui-monospace, Menlo, monospace" font-size="72" font-weight="700" fill="#F5F5F5" letter-spacing="2">youtube.com tools</text>
-  <text x="534" y="358" font-family="ui-monospace, Menlo, monospace" font-size="34" fill="#C9C9C9">hide Shorts · watch-page quick actions</text>
-  <text x="534" y="420" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#8A8A8A">not interested · save to watch later · playlist params stripped</text>
-  <rect x="534" y="490" width="380" height="64" rx="12" fill="none" stroke="#F06B75" stroke-width="3"/>
-  <text x="566" y="531" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#FF6B64">hieudoanm.github.io/youtube.com</text>
+  <path d="M76 100H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+
+  <!-- Logo -->
+  <g transform="translate(75 105) scale(0.95)">
+<path d="M158 128 L300 210 L158 292 Z" fill="#E6E8ED" transform="translate(-19 0)"/>
+  </g>
+
+  <!-- Main -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">YOUTUBE COMPANION</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">youtube.com</text>
+    <text x="490" y="350" font-size="23" fill="#B0B5C0">Hide Shorts everywhere.</text>
+    <text x="490" y="386" font-size="23" fill="#B0B5C0">Watch-page quick actions:</text>
+    <text x="490" y="422" font-size="23" fill="#B0B5C0">Not interested, Watch Later.</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M76 570H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7D8492" letter-spacing="1.5">
+    <text x="76" y="598">TYPESCRIPT · MV2/MV3 · MIT</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/YOUTUBE.COM/</text>
+  </g>
 </svg>

@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'youtube-theme';
-export const LIGHT_THEME = 'youtube';
+export const LIGHT_THEME = 'youtube-light';
 export const DARK_THEME = 'youtube-dark';
 
 const toggleTheme = () => {

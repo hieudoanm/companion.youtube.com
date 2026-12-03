@@ -5,19 +5,19 @@
       <stop offset="100%" stop-color="#1f1214"/>
     </linearGradient>
     <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF3B30"/>
-      <stop offset="55%" stop-color="#E62117"/>
-      <stop offset="100%" stop-color="#B31217"/>
+      <stop offset="0%" stop-color="#F06B75"/>
+      <stop offset="55%" stop-color="#F06B75"/>
+      <stop offset="100%" stop-color="#F06B75"/>
     </linearGradient>
   </defs>
   <rect width="1280" height="640" fill="url(#bg)"/>
   <g transform="translate(96,124) scale(0.93)">
     <rect x="14" y="14" width="392" height="392" rx="88" fill="url(#mark)"/>
-    <path d="M158 128 L300 210 L158 292 Z" fill="#FFFFFF"/>
+    <path d="M158 128 L300 210 L158 292 Z" fill="#E6E8ED"/>
   </g>
   <text x="530" y="290" font-family="ui-monospace, Menlo, monospace" font-size="72" font-weight="700" fill="#F5F5F5" letter-spacing="2">youtube.com tools</text>
   <text x="534" y="358" font-family="ui-monospace, Menlo, monospace" font-size="34" fill="#C9C9C9">hide Shorts · watch-page quick actions</text>
   <text x="534" y="420" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#8A8A8A">not interested · save to watch later · playlist params stripped</text>
-  <rect x="534" y="490" width="380" height="64" rx="12" fill="none" stroke="#FF3B30" stroke-width="3"/>
+  <rect x="534" y="490" width="380" height="64" rx="12" fill="none" stroke="#F06B75" stroke-width="3"/>
   <text x="566" y="531" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#FF6B64">hieudoanm.github.io/youtube.com</text>
 </svg>

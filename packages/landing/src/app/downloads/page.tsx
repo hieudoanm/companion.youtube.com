@@ -64,7 +64,7 @@ const Downloads: FC = () => (
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
             Download YouTube Companion
           </h1>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="mt-3 text-lg text-base-content/60">
             A free, open-source browser extension that hides YouTube Shorts
             everywhere and adds quick actions under every video — Not
             interested and Save to Watch Later, one click away.

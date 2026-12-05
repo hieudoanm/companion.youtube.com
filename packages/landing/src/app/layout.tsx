@@ -18,7 +18,10 @@ const LOGO =
     ? '/companion.youtube.com/logo.svg'
     : '/logo.svg';
 
-const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
+const NAV_LINKS = [
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Downloads', href: '/downloads/' },
+];
 
 const DESCRIPTION =
   'YouTube Companion — a free, open-source browser extension that hides YouTube Shorts everywhere and adds watch-page quick actions (Not interested, Save to Watch Later) plus playlist-param cleanup. Manifest V2 and V3 builds for Chromium and Firefox.';

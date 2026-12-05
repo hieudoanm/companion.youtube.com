@@ -1,7 +1,7 @@
-# youtube.com
+# companion.youtube.com
 
 > YouTube Companion — a free, open-source browser extension (MIT) that hides YouTube Shorts everywhere and adds watch-page quick actions (Not interested, Save to Watch Later) plus playlist-param cleanup. Manifest V2 (Firefox) and V3 (Chromium) builds.
 
-- Repository: https://github.com/hieudoanm/youtube.com
-- Site: https://hieudoanm.github.io/youtube.com/
-- Downloads: https://hieudoanm.github.io/youtube.com/downloads/
+- Repository: https://github.com/hieudoanm/companion.youtube.com
+- Site: https://hieudoanm.github.io/companion.youtube.com/
+- Downloads: https://hieudoanm.github.io/companion.youtube.com/downloads/

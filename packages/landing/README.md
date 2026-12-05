@@ -1,10 +1,11 @@
 # @youtube/landing
 
-Static landing site for [youtube.com](https://hieudoanm.github.io/youtube.com/) —
-promotes the YouTube Companion Widget browser extension and hosts the downloads page.
+Static landing site for
+[youtube.com](https://hieudoanm.github.io/companion.youtube.com/) — promotes the
+YouTube Companion Widget browser extension and hosts the downloads page.
 
 Next.js 16 App Router, static export (`output: "export"`), Tailwind CSS v4 +
-DaisyUI 5, deployed to GitHub Pages under `/youtube.com/`.
+DaisyUI 5, deployed to GitHub Pages under `/companion.youtube.com/`.
 
 ## Commands
 

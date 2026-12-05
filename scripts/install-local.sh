@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install-local.sh — Build (if needed) and install the youtube.com browser
+# install-local.sh — Build (if needed) and install the companion.youtube.com browser
 # extension from this checkout.
 #
 # Unlike install.sh (which downloads a prebuilt release), this script always

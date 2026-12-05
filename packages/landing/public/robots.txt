@@ -30,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://hieudoanm.github.io/youtube.com/sitemap.xml
+Sitemap: https://hieudoanm.github.io/companion.youtube.com/sitemap.xml

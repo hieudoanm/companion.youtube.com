@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="https://github.com/hieudoanm/youtube.com/releases/latest/download"
+BASE_URL="https://github.com/hieudoanm/companion.youtube.com/releases/latest/download"
 
 # Release asset names (produced by CI from the Makefile output):
 #   youtube-companion-v{2,3}.{zip,xpi,crx}

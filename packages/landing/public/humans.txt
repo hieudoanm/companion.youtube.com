@@ -1,4 +1,4 @@
 /* TEAM */
-Project: youtube.com — YouTube Companion
-Site: https://hieudoanm.github.io/youtube.com/
-Source: https://github.com/hieudoanm/youtube.com
+Project: companion.youtube.com — YouTube Companion
+Site: https://hieudoanm.github.io/companion.youtube.com/
+Source: https://github.com/hieudoanm/companion.youtube.com

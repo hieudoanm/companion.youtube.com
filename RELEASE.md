@@ -13,15 +13,15 @@ No account, no telemetry, no data leaving your browser.
 
 ### Downloads
 
-| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                   |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chromium (MV3)         | [youtube-companion-v3.crx](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.crx) · [youtube-companion-v3.zip](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.zip) · [youtube-companion-v3.xpi](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v3.xpi) |
-| Firefox / legacy (MV2) | [youtube-companion-v2.xpi](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v2.xpi) · [youtube-companion-v2.zip](https://github.com/hieudoanm/youtube.com/releases/latest/download/youtube-companion-v2.zip)                                                                                                                          |
+| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chromium (MV3)         | [youtube-companion-v3.crx](https://github.com/hieudoanm/companion.youtube.com/releases/latest/download/youtube-companion-v3.crx) · [youtube-companion-v3.zip](https://github.com/hieudoanm/companion.youtube.com/releases/latest/download/youtube-companion-v3.zip) · [youtube-companion-v3.xpi](https://github.com/hieudoanm/companion.youtube.com/releases/latest/download/youtube-companion-v3.xpi) |
+| Firefox / legacy (MV2) | [youtube-companion-v2.xpi](https://github.com/hieudoanm/companion.youtube.com/releases/latest/download/youtube-companion-v2.xpi) · [youtube-companion-v2.zip](https://github.com/hieudoanm/companion.youtube.com/releases/latest/download/youtube-companion-v2.zip)                                                                                                                                    |
 
 Or install from the command line:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/youtube.com/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.youtube.com/master/scripts/install.sh | bash
 # flags: --chrome (default) | --firefox | --legacy | --all
 ```
 
@@ -34,6 +34,6 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/youtube.com/master/script
 
 ### Links
 
-- [Landing site & docs](https://hieudoanm.github.io/youtube.com/)
-- [Source](https://github.com/hieudoanm/youtube.com/tree/master/packages/extensions/browsers)
-- [Contributing](https://github.com/hieudoanm/youtube.com/blob/master/CONTRIBUTING.md)
+- [Landing site & docs](https://hieudoanm.github.io/companion.youtube.com/)
+- [Source](https://github.com/hieudoanm/companion.youtube.com/tree/master/packages/extensions/browsers)
+- [Contributing](https://github.com/hieudoanm/companion.youtube.com/blob/master/CONTRIBUTING.md)

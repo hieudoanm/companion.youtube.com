@@ -136,7 +136,7 @@ jobs:
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest || true
           gh release create latest dist/* \
-            --title "youtube.com tools (latest)" \
+            --title "companion.youtube.com tools (latest)" \
             --notes-file RELEASE.md \
             --latest
 

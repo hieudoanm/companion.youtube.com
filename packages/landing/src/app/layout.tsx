@@ -9,12 +9,13 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('youtube-t
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/youtube.com';
-const BASE = process.env.NODE_ENV === 'production' ? '/youtube.com' : '';
+const GITHUB = 'https://github.com/hieudoanm/companion.youtube.com';
+const BASE =
+  process.env.NODE_ENV === 'production' ? '/companion.youtube.com' : '';
 // next/image with unoptimized does not apply basePath — mirror next.config.ts.
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/youtube.com/logo.svg'
+    ? '/companion.youtube.com/logo.svg'
     : '/logo.svg';
 
 const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
@@ -23,10 +24,10 @@ const DESCRIPTION =
   'YouTube Companion — a free, open-source browser extension that hides YouTube Shorts everywhere and adds watch-page quick actions (Not interested, Save to Watch Later) plus playlist-param cleanup. Manifest V2 and V3 builds for Chromium and Firefox.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/youtube.com/'),
+  metadataBase: new URL('https://hieudoanm.github.io/companion.youtube.com/'),
   title: {
-    default: 'youtube.com — YouTube Companion',
-    template: '%s — youtube.com',
+    default: 'companion.youtube.com — YouTube Companion',
+    template: '%s — companion.youtube.com',
   },
   description: DESCRIPTION,
   keywords: [
@@ -39,11 +40,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Hieu Doan', url: 'https://hieudoanm.github.io' }],
   category: 'personal',
   openGraph: {
-    siteName: 'youtube.com',
+    siteName: 'companion.youtube.com',
     type: 'website',
-    title: 'youtube.com — YouTube Companion',
+    title: 'companion.youtube.com — YouTube Companion',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/youtube.com/',
+    url: 'https://hieudoanm.github.io/companion.youtube.com/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -60,8 +61,8 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'youtube.com',
-      url: 'https://hieudoanm.github.io/youtube.com/',
+      name: 'companion.youtube.com',
+      url: 'https://hieudoanm.github.io/companion.youtube.com/',
       description: DESCRIPTION,
     },
     {
@@ -71,7 +72,7 @@ const JSON_LD = {
       operatingSystem: 'Chrome, Edge, Firefox',
       description:
         'Open-source browser extension that hides YouTube Shorts everywhere and adds watch-page quick actions — Not interested, Save to Watch Later — plus playlist-param cleanup.',
-      codeRepository: 'https://github.com/hieudoanm/youtube.com',
+      codeRepository: 'https://github.com/hieudoanm/companion.youtube.com',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
@@ -94,14 +95,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="youtube.com"
+        name="companion.youtube.com"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="youtube.com"
+        name="companion.youtube.com"
         tagline="YouTube Companion · MIT licensed"
         githubUrl={GITHUB}
       />

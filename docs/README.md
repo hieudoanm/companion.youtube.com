@@ -1,4 +1,4 @@
-# youtube.com tools — Product Specification
+# companion.youtube.com tools — Product Specification
 
 Product strategy · Functional requirements · Architecture · Delivery roadmap
 

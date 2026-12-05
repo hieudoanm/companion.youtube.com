@@ -1,4 +1,4 @@
-# AGENTS.md — youtube.com
+# AGENTS.md — companion.youtube.com
 
 Browser extension for YouTube — hides Shorts everywhere and adds quick
 actions on watch pages and the feed (playlist-param cleanup, Not interested,
@@ -7,7 +7,7 @@ Save to Watch Later).
 ## Structure
 
 ```text
-youtube.com/
+companion.youtube.com/
 ├── packages/
 │   ├── extensions/
 │   │   └── browsers/  # Browser extension (MV2 + MV3) — Shorts blocker + watch tools

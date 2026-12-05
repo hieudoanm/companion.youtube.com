@@ -1,6 +1,6 @@
-# youtube.com tools
+# companion.youtube.com tools
 
-[![CI](https://github.com/hieudoanm/youtube.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/youtube.com/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.youtube.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/companion.youtube.com/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Browser extension for [youtube.com](https://youtube.com) — **YouTube
 Companion** hides Shorts everywhere and adds quick actions on watch pages

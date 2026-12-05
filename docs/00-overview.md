@@ -1,6 +1,6 @@
 # 00 — Overview
 
-Product vision and scope for `youtube.com` tools.
+Product vision and scope for `companion.youtube.com` tools.
 
 - **What it is:** a browser extension that (a) hides YouTube Shorts on every
   page — feed items, shelves, guide entries — and shows a block notice on

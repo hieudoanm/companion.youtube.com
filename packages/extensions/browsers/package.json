@@ -5,12 +5,12 @@
   "description": "YouTube Companion browser extension - hides Shorts everywhere and adds watch-page quick actions (playlist-param cleanup, Not interested, Save to Watch Later).",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/hieudoanm/youtube.com.git"
+    "url": "git+ssh://git@github.com/hieudoanm/companion.youtube.com.git"
   },
   "bugs": {
-    "url": "https://github.com/hieudoanm/youtube.com/issues"
+    "url": "https://github.com/hieudoanm/companion.youtube.com/issues"
   },
-  "homepage": "https://github.com/hieudoanm/youtube.com",
+  "homepage": "https://github.com/hieudoanm/companion.youtube.com",
   "author": {
     "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/youtube.com';
+const GITHUB = 'https://github.com/hieudoanm/companion.youtube.com';
 const EXTENSION = `${GITHUB}/tree/master/packages/extensions/browsers`;
 
 const FEATURES = [
@@ -101,7 +101,7 @@ const QuickActionsCard: FC = () => (
     </div>
     <div className="divide-base-300 divide-y">
       <div className="px-5 py-3">
-        <p className="text-base-content/50 mb-2 mt-0 text-xs">
+        <p className="text-base-content/50 mt-0 mb-2 text-xs">
           youtube.com/watch?v=… — playlist params stripped
         </p>
         <div className="flex flex-wrap gap-2">

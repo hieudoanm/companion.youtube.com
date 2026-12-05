@@ -52,7 +52,7 @@ CI renames them to `youtube-companion-v{2,3}.{ext}` for the release.
 ## Landing internals
 
 `packages/landing` — Next.js 16 App Router, `output: "export"`,
-`basePath`/`assetPrefix` `/youtube.com` in production. Routes: `/`,
+`basePath`/`assetPrefix` `/companion.youtube.com` in production. Routes: `/`,
 `/downloads/`. Shared molecules (`Navbar`, `Hero`, `Features`, `CTA`,
 `Footer`, `SectionHead`, `Terminal`, `ThemeToggle`) are byte-identical
 across `hieudoanm/*` landing repos — content arrives via props. Themes

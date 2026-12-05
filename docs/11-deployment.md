@@ -22,9 +22,9 @@ to `youtube-companion-v{2,3}.{ext}`. Consumed by:
 
 ## GitHub Pages
 
-`packages/landing` builds with `basePath`/`assetPrefix` `/youtube.com`;
+`packages/landing` builds with `basePath`/`assetPrefix` `/companion.youtube.com`;
 `next.config.ts` keeps `output: "export"`. Site:
-`https://hieudoanm.github.io/youtube.com/`.
+`https://hieudoanm.github.io/companion.youtube.com/`.
 
 ## Install scripts
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/downloads/' },
 };
 
-const REPO = 'https://github.com/hieudoanm/youtube.com';
+const REPO = 'https://github.com/hieudoanm/companion.youtube.com';
 const RELEASES = `${REPO}/releases/latest/download`;
 const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
 

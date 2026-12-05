@@ -18,7 +18,7 @@
       }
     }
   },
-  "homepage_url": "https://github.com/hieudoanm/youtube.com",
+  "homepage_url": "https://github.com/hieudoanm/companion.youtube.com",
   "offline_enabled": true,
   "permissions": ["storage"],
   "host_permissions": [

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve companion.youtube.com tools. The repo is a pnpm + Turborepo
+Thanks for helping improve YouTube Companion. The repo is a pnpm + Turborepo
 monorepo: a browser extension (`packages/extensions/browsers`) and a
 static-export landing page (`packages/landing`).
 

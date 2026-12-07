@@ -3,11 +3,11 @@ title: Documentation
 order: 0
 ---
 
-# companion.youtube.com documentation
+# YouTube Companion documentation
 
-`companion.youtube.com` is **YouTube Companion** — a free, open-source browser
-extension that hides YouTube Shorts everywhere and adds watch-page quick
-actions, playlist cleanup, and per-feature toggles.
+YouTube Companion is a free, open-source browser extension that hides YouTube
+Shorts everywhere and adds watch-page quick actions, playlist cleanup, and
+per-feature toggles.
 
 ## Sections
 

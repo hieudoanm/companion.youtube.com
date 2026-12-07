@@ -29,8 +29,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/companion.youtube.com/'),
   title: {
-    default: 'companion.youtube.com — YouTube Companion',
-    template: '%s — companion.youtube.com',
+    default: 'YouTube Companion',
+    template: '%s — YouTube Companion',
   },
   description: DESCRIPTION,
   keywords: [
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'Hieu Doan', url: 'https://hieudoanm.github.io' }],
   category: 'personal',
   openGraph: {
-    siteName: 'companion.youtube.com',
+    siteName: 'YouTube Companion',
     type: 'website',
-    title: 'companion.youtube.com — YouTube Companion',
+    title: 'YouTube Companion',
     description: DESCRIPTION,
     url: 'https://hieudoanm.github.io/companion.youtube.com/',
     images: ['/og.png'],
@@ -64,7 +64,7 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'companion.youtube.com',
+      name: 'YouTube Companion',
       url: 'https://hieudoanm.github.io/companion.youtube.com/',
       description: DESCRIPTION,
     },
@@ -98,14 +98,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="companion.youtube.com"
+        name="YouTube Companion"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="companion.youtube.com"
+        name="YouTube Companion"
         tagline="YouTube Companion · MIT licensed"
         githubUrl={GITHUB}
       />

@@ -37,7 +37,7 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
-  "description": "companion.youtube.com — static landing site for the YouTube companion widget extension",
+  "description": "YouTube Companion — static landing site for the YouTube companion widget extension",
   "engines": {
     "node": "26.14.0"
   },

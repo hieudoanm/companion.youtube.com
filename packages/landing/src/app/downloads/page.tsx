@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { FC } from 'react';
-import { PiBrowser, PiGithubLogo } from 'react-icons/pi';
+import { PiBrowser, PiGoogleChromeLogo } from 'react-icons/pi';
+import { FaFirefox, FaSafari } from 'react-icons/fa';
 import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
 import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 
@@ -13,12 +14,10 @@ export const metadata: Metadata = {
 
 const REPO = 'https://github.com/hieudoanm/companion.youtube.com';
 const RELEASES = `${REPO}/releases/latest/download`;
-const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
-
 const CELLS: DownloadCell[] = [
   {
     name: 'Chromium',
-    icon: PiBrowser,
+    icon: PiGoogleChromeLogo,
     desc: 'Chrome, Edge, Brave, Arc — Manifest V3 build.',
     assets: [
       { label: '.crx', href: `${RELEASES}/youtube-companion-v3.crx` },
@@ -27,7 +26,7 @@ const CELLS: DownloadCell[] = [
   },
   {
     name: 'Firefox',
-    icon: PiBrowser,
+    icon: FaFirefox,
     desc: 'Firefox and other WebExtensions-compatible browsers — Manifest V2 build.',
     assets: [
       { label: '.xpi', href: `${RELEASES}/youtube-companion-v2.xpi` },
@@ -35,12 +34,14 @@ const CELLS: DownloadCell[] = [
     ],
   },
   {
-    name: 'Source',
-    icon: PiGithubLogo,
-    desc: 'Build it yourself — the extension is plain TypeScript + webpack.',
+    name: 'Safari',
+    icon: FaSafari,
+    desc: 'Safari — WebExtension build for macOS.',
     assets: [
-      { label: 'Repository', href: EXTENSION },
-      { label: 'Latest release', href: `${REPO}/releases/latest` },
+      {
+        label: '.zip',
+        href: `${RELEASES}/youtube-companion-safari.zip`,
+      },
     ],
   },
 ];
@@ -49,7 +50,15 @@ const Downloads: FC = () => (
   <DownloadsTemplate
     title="Download YouTube Companion"
     tagline="A free, open-source browser extension that hides YouTube Shorts everywhere and adds quick actions under every video — Not interested and Save to Watch Later, one click away."
-    sections={[{ cells: CELLS, cols: 'sm:grid-cols-3' }]}
+    releaseUrl={`${REPO}/releases/latest`}
+    sections={[
+      {
+        icon: PiBrowser,
+        title: 'Browsers Extensions',
+        cells: CELLS,
+        dropdown: true,
+      },
+    ]}
   />
 );
 

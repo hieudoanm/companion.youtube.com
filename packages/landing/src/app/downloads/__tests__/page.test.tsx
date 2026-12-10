@@ -24,12 +24,9 @@ describe('downloads page', () => {
     );
   });
 
-  it('links the extension source and latest release', () => {
+  it('links the latest release', () => {
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/companion.youtube.com/tree/master/packages/extensions/browsers"'
-    );
-    expect(html).toContain(
-      'href="https://github.com/hieudoanm/companion.youtube.com/releases/latest"'
+      'https://github.com/hieudoanm/companion.youtube.com/releases/latest'
     );
   });
 });

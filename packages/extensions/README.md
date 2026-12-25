@@ -1,0 +1,55 @@
+# packages/extensions — YouTube Companion browser extension
+
+`@youtube/browser` — browser extension for youtube.com that hides Shorts
+everywhere and adds watch-page/feed quick actions. TypeScript, MV3 (Chromium)
+
+- V2 (Firefox) from one source, webpack dual build, vitest. See
+  `browsers/AGENTS.md` for details.
+
+## Features
+
+- **Hide Shorts** — hides feed items/shelves linking to `/shorts` plus a
+  full-page block notice on direct Shorts visits (`features/hide-shorts/`).
+- **Watch tools** — quick actions on watch pages and feed cards:
+  playlist-param cleanup, "Not interested", "Save to Watch Later" — driven
+  through YouTube's own menus, no private APIs
+  (`features/watch-tools/`).
+
+## Layout
+
+- `browsers/src/content/index.ts` — content script: `storage.sync` state,
+  SPA navigation detection, page-kind features
+- `browsers/src/popup/index.ts` — popup: `hideShorts`/`watchTools` toggles
+- `browsers/src/shared/` — `pages.ts` (DOM-free URL helpers),
+  `messages.ts` (action constants/types), `logger.ts`
+- `browsers/dist/v2` + `dist/v3` — built bundles; `download/` — packaged
+  `youtube-companion-v{2,3}.{zip,xpi,crx}` artifacts
+
+There is **no background script** — content script + popup only; the sole
+permission is `storage`.
+
+## Commands
+
+Run inside `browsers/` (install from repo root first):
+
+```bash
+pnpm typecheck && pnpm lint:check && pnpm test
+pnpm build            # webpack -> dist/v2 + dist/v3, then make build
+make lint && make zip|xpi|crx   # web-ext lint + package artifacts
+```
+
+## Conventions
+
+- Host permissions stay scoped to `youtube.com` / `*.youtube.com` (incl.
+  `m.youtube.com`) — do not widen.
+- Feature state lives in `chrome.storage.sync` (`hideShorts`, `watchTools`,
+  both default on); re-applies on `storage.onChanged`.
+- YouTube is an SPA — navigation via `yt-navigate-finish`, `popstart`/
+  `popstate`, plus a 1.5s `location` poll fallback; DOM sweeps are debounced
+  (250ms) `MutationObserver`s.
+- Injected UI renders inside a shadow root (`ytc-quick-actions`); styling
+  stays in the `STYLES` string — never rely on page CSS.
+- Hidden elements are tagged `data-ytc-hidden` so sweeps are idempotent.
+- Artifact names `youtube-companion-v{2,3}.{zip,xpi,crx}` are a contract
+  shared with the Makefile, `scripts/install*.sh`, and the landing downloads
+  page.

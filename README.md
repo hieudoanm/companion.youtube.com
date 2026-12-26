@@ -8,6 +8,12 @@ and the feed.
 
 ## Screenshots
 
+![YouTube Companion in action — scrolling search results without Shorts, the Shorts block notice, and Quick actions on the watch page](assets/demo/youtube-companion-demo.gif)
+
+|                                                                            |                                                                            |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ![Shorts deep-links are replaced by a block notice](assets/demo/shorts-blocked.png) | ![Quick actions injected under the watch-page player](assets/demo/watch-quick-actions.png) |
+
 ![Installation and behavior — Shorts hidden, quick actions injected](assets/demo/png/terminal.png)
 
 |                                                      |                                                             |

@@ -6,6 +6,14 @@ Browser extension for [youtube.com](https://youtube.com) — **YouTube
 Companion** hides Shorts everywhere and adds quick actions on watch pages
 and the feed.
 
+## Screenshots
+
+![Installation and behavior — Shorts hidden, quick actions injected](assets/demo/png/terminal.png)
+
+|                                                      |                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| ![Landing](packages/landing/screenshots/00-home.png) | ![Downloads](packages/landing/screenshots/01-downloads.png) |
+
 ## What it does
 
 - **Hide Shorts** — removes Shorts shelves, rail items, and guide entries on

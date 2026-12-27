@@ -6,14 +6,16 @@ YouTube Companion browser extension. TypeScript, Manifest V3 (Chromium) + V2
 ## Structure
 
 - `src/content/index.ts` — content script: loads `storage.sync` state,
-  detects YouTube SPA navigations, applies page-kind features, answers popup
-  state queries
-- `src/popup/index.ts` — popup UI: `hideShorts`/`watchTools` toggles +
-  active-tab status line
+  detects YouTube SPA navigations, applies page-kind features, mounts the
+  floating widget
+- `src/features/floating-widget/` — Shadow DOM quick-action/control widget
+  (back-to-top/refresh, `hideShorts`/`watchTools` toggles, page status)
+  - tests; there is no toolbar popup because the widget exposes the
+    controls in-page
 - `src/shared/pages.ts` — pure URL helpers (`isYouTubeUrl`, `pageKind`,
   `stripPlaylistParams`); DOM-free and unit-testable
 - `src/shared/messages.ts` — `GET_STATE_ACTION`, `HIDE_SHORTS_KEY`,
-  `WATCH_TOOLS_KEY`, `CompanionState` — shared by content script and popup
+  `WATCH_TOOLS_KEY`, `CompanionState` — shared by content script and widget
 - `src/shared/logger.ts` — `createLogger(prefix)`; debug logs stripped in
   production builds
 - `src/features/hide-shorts/shorts.ts` — `sweepShorts()`: hides feed
@@ -27,8 +29,8 @@ YouTube Companion browser extension. TypeScript, Manifest V3 (Chromium) + V2
 - `dist/v2` + `dist/v3` — built extension bundles (webpack)
 - `download/` — packaged `youtube-companion-v{2,3}.{zip,xpi,crx}` artifacts
 
-There is **no background script** — the extension is content script + popup
-only; the sole permission is `storage`.
+There is **no background script** — the extension is content script only;
+the sole permission is `storage`.
 
 ## Commands
 

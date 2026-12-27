@@ -8,7 +8,7 @@ import {
   triggerCardSaveToWatchLater,
   triggerNotInterested,
   triggerSaveToWatchLater,
-} from './watch';
+} from '../watch';
 
 describe('injectQuickActions', () => {
   beforeEach(() => {

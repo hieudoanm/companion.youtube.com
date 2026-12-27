@@ -230,6 +230,9 @@ importers:
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
+      '@vitest/coverage-v8':
+        specifier: 5.1.2
+        version: 5.1.2(vitest@5.1.2)
       copy-webpack-plugin:
         specifier: 14.0.0
         version: 14.0.0(webpack@5.114.4)

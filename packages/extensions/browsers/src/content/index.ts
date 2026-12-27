@@ -7,6 +7,8 @@ import {
 import type { CompanionState } from '../shared/messages';
 import { isYouTubeUrl, pageKind, stripPlaylistParams } from '../shared/pages';
 import { sweepShorts } from '../features/hide-shorts/shorts';
+import { mountFloatingWidget } from '../features/floating-widget/widget';
+import type { FloatingWidgetController } from '../features/floating-widget/widget';
 import {
   injectFeedQuickActions,
   injectQuickActions,
@@ -16,6 +18,14 @@ import type { QuickActionsHandle } from '../features/watch-tools/watch';
 const log = createLogger('Content:');
 
 const GUARD = 'data-yt-companion';
+const WIDGET_HOST_ID = 'yt-companion-floating-widget';
+
+const PAGE_LABELS: Record<string, string> = {
+  shorts: 'a Shorts page',
+  watch: 'a watch page',
+  feed: 'the feed',
+  other: 'YouTube',
+};
 const STYLE_ID = 'ytc-styles';
 const SHORTS_BLOCK_CLASS = 'ytc-shorts-blocked';
 const NOTICE_ID = 'ytc-shorts-notice';
@@ -33,6 +43,7 @@ interface FeatureState {
 }
 
 let state: FeatureState = { hideShorts: true, watchTools: true };
+let widget: FloatingWidgetController | null = null;
 let quickActions: QuickActionsHandle | null = null;
 let quickActionsKind: 'watch' | 'feed' | null = null;
 let shortsNotice: HTMLElement | null = null;
@@ -137,6 +148,39 @@ const showShortsNotice = (): void => {
   shortsNotice = notice;
 };
 
+const ensureWidget = (): void => {
+  if (widget) return;
+  widget = mountFloatingWidget(
+    {
+      hostId: WIDGET_HOST_ID,
+      ariaPrefix: 'YouTube Companion',
+      toggles: [
+        { key: HIDE_SHORTS_KEY, label: 'Hide Shorts' },
+        { key: WATCH_TOOLS_KEY, label: 'Watch tools' },
+      ],
+      settings: {
+        [HIDE_SHORTS_KEY]: state.hideShorts,
+        [WATCH_TOOLS_KEY]: state.watchTools,
+      },
+    },
+    {
+      updateSetting: (key, value) => {
+        void chrome.storage.sync.set({ [key]: value });
+      },
+    }
+  );
+};
+
+const syncWidget = (): void => {
+  ensureWidget();
+  widget?.updateSettings({
+    [HIDE_SHORTS_KEY]: state.hideShorts,
+    [WATCH_TOOLS_KEY]: state.watchTools,
+  });
+  const kind = pageKind(location.href);
+  widget?.setStatus(`Active on ${PAGE_LABELS[kind] ?? 'YouTube'}.`);
+};
+
 const applyForPage = (): void => {
   const kind = pageKind(location.href);
 
@@ -167,6 +211,10 @@ const onNavigate = (): void => {
   if (path === lastPath) return;
   lastPath = path;
   applyForPage();
+  if (widget) {
+    const kind = pageKind(location.href);
+    widget.setStatus(`Active on ${PAGE_LABELS[kind] ?? 'YouTube'}.`);
+  }
 };
 
 const loadState = async (): Promise<void> => {
@@ -179,6 +227,7 @@ const loadState = async (): Promise<void> => {
     watchTools: stored[WATCH_TOOLS_KEY] !== false,
   };
   applyForPage();
+  syncWidget();
 };
 
 const onStorageChanged = (

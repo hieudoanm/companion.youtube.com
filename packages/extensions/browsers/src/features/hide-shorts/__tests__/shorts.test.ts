@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { HIDDEN_ATTR, isShortsHref, sweepShorts } from './shorts';
+import { HIDDEN_ATTR, isShortsHref, sweepShorts } from '../shorts';
 
 const mount = (html: string): void => {
   document.body.innerHTML = html;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isYouTubeUrl, pageKind, stripPlaylistParams } from './pages';
+import { isYouTubeUrl, pageKind, stripPlaylistParams } from '../pages';
 
 describe('isYouTubeUrl', () => {
   it('accepts youtube.com hosts', () => {

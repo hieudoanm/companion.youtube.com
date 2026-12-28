@@ -14,7 +14,8 @@ Not interested, Save to Watch Later).
   player and as a per-video list on the feed: _Not interested_ drives
   YouTube's own "More actions"/⋯ menu, and _Save to Watch Later_ drives the
   Save menu (or the card menu's Save to playlist → Watch later path).
-- Popup with per-feature toggles (`storage.sync`) and active-page status.
+- Floating in-page widget with per-feature toggles (`storage.sync`) and
+  active-page status — there is no toolbar popup.
 - Manifest V3 (Chromium) + V2 (Firefox) built from one source.
 - No tracking, no external requests — DOM-only, same-origin.
 
@@ -22,12 +23,14 @@ Not interested, Save to Watch Later).
 
 ```bash
 pnpm install
-pnpm typecheck
-pnpm test
-pnpm build          # → dist/v2 + dist/v3, then packages artifacts
-make lint           # web-ext lint both builds
-make zip xpi crx    # → download/ artifacts
+make build          # webpack → typescript/dist/v2 + dist/v3
+make package        # + zip/xpi/crx → download/v{2,3}/
+make web-ext-lint   # web-ext lint both builds
+make safari         # macOS: package the Swift/Safari wrapper
 ```
 
-Load `dist/v3` unpacked via `chrome://extensions`, or install the packaged
-`.zip` / `.xpi` / `.crx` from `download/`.
+TypeScript package commands inside `typescript/`: `pnpm typecheck`,
+`pnpm test` (vitest, jsdom), `pnpm lint:check`.
+
+Load `typescript/dist/v3` unpacked via `chrome://extensions`, or install the
+packaged `.zip` / `.xpi` / `.crx` from `download/`.

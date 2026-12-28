@@ -5,28 +5,28 @@ YouTube Companion browser extension. TypeScript, Manifest V3 (Chromium) + V2
 
 ## Structure
 
-- `src/content/index.ts` — content script: loads `storage.sync` state,
+- `typescript/src/content/index.ts` — content script: loads `storage.sync` state,
   detects YouTube SPA navigations, applies page-kind features, mounts the
   floating widget
-- `src/features/floating-widget/` — Shadow DOM quick-action/control widget
+- `typescript/src/features/floating-widget/` — Shadow DOM quick-action/control widget
   (back-to-top/refresh, `hideShorts`/`watchTools` toggles, page status)
   - tests; there is no toolbar popup because the widget exposes the
     controls in-page
-- `src/shared/pages.ts` — pure URL helpers (`isYouTubeUrl`, `pageKind`,
+- `typescript/src/shared/pages.ts` — pure URL helpers (`isYouTubeUrl`, `pageKind`,
   `stripPlaylistParams`); DOM-free and unit-testable
-- `src/shared/messages.ts` — `GET_STATE_ACTION`, `HIDE_SHORTS_KEY`,
+- `typescript/src/shared/messages.ts` — `GET_STATE_ACTION`, `HIDE_SHORTS_KEY`,
   `WATCH_TOOLS_KEY`, `CompanionState` — shared by content script and widget
-- `src/shared/logger.ts` — `createLogger(prefix)`; debug logs stripped in
+- `typescript/src/shared/logger.ts` — `createLogger(prefix)`; debug logs stripped in
   production builds
-- `src/features/hide-shorts/shorts.ts` — `sweepShorts()`: hides feed
+- `typescript/src/features/hide-shorts/shorts.ts` — `sweepShorts()`: hides feed
   items/shelves linking to `/shorts`, plus the full-page block notice on
   direct Shorts visits
-- `src/features/watch-tools/watch.ts` — `injectQuickActions()` shadow-DOM
+- `typescript/src/features/watch-tools/watch.ts` — `injectQuickActions()` shadow-DOM
   section under the watch-page player and `injectFeedQuickActions()`
   per-video list on the feed; `triggerNotInterested` /
   `triggerSaveToWatchLater` (watch page) and `triggerCardNotInterested` /
   `triggerCardSaveToWatchLater` (feed cards) drive YouTube's own menus
-- `dist/v2` + `dist/v3` — built extension bundles (webpack)
+- `typescript/dist/v2` + `typescript/dist/v3` — built extension bundles (webpack)
 - `download/` — packaged `youtube-companion-v{2,3}.{zip,xpi,crx}` artifacts
 
 There is **no background script** — the extension is content script only;
@@ -34,15 +34,19 @@ the sole permission is `storage`.
 
 ## Commands
 
+Run from `packages/extensions/browsers` (the root Makefile delegates into
+`typescript/` and `swift/`):
+
 ```bash
-pnpm install          # workspace install from repo root
-pnpm typecheck        # tsc --noEmit
-pnpm lint:check       # eslint (lint mutates with --fix)
-pnpm test             # vitest, jsdom
-pnpm build            # webpack -> dist/v2 + dist/v3, then `make build`
-make lint             # web-ext lint both builds
-make zip|xpi|crx      # package artifacts into download/
+make build            # typecheck + webpack -> typescript/dist/v2 + dist/v3
+make package          # build + zip/xpi/crx into download/v{2,3}/
+make safari           # sync swift/Resources and build the Safari app archive
+make web-ext-lint     # web-ext lint both builds
 ```
+
+Inside `typescript/` the same targets exist plus `make typecheck`,
+`make test-coverage`, `make lint-check`, `make format-check` (all `pnpm exec`
+delegates); `pnpm typecheck`/`pnpm test`/`pnpm lint:check` also work there.
 
 ## Conventions
 
@@ -56,17 +60,17 @@ make zip|xpi|crx      # package artifacts into download/
   handled by a debounced (250ms) `MutationObserver` sweep.
 - Injected UI renders inside a shadow root (`ytc-quick-actions`); keep all
   widget styling in the `STYLES` string — never rely on page CSS.
-- `features/watch-tools/watch.ts` actions reuse YouTube's own UI ("More actions" → "Not
+- `typescript/src/features/watch-tools/watch.ts` actions reuse YouTube's own UI ("More actions" → "Not
   interested", "Save" → "Watch later"; card ⋯ menu on the feed) — do not
   call private APIs; degrade to `false` + a status message when controls
   are absent.
-- `shared/pages.ts` stays DOM-free; `features/*/shorts.ts`/`watch.ts` take an
+- `typescript/src/shared/pages.ts` stays DOM-free; `typescript/src/features/*/shorts.ts`/`watch.ts` take an
   injectable `Document`/`ParentNode` so tests can drive them with jsdom.
-- Message actions live in `shared/messages.ts` — never string-literal actions.
+- Message actions live in `typescript/src/shared/messages.ts` — never string-literal actions.
 - Hidden Shorts elements are tagged with `data-ytc-hidden` so sweeps are
   idempotent.
 
 ## Validation
 
-`pnpm lint:check`, `pnpm typecheck`, and `pnpm test` clean before committing;
-`pnpm build` runs prettier --write via prebuild.
+`make lint-check`, `make typecheck`, and `make test` clean before committing;
+`make package` must compile both variants and package zip/xpi/crx artifacts.

@@ -53,9 +53,9 @@ pnpm --filter @youtube/browser package  # also produces download/*.zip + *.xpi +
 pnpm --filter @youtube/landing dev      # landing site on :3000
 ```
 
-Load `packages/extensions/browsers/dist/v3` via `chrome://extensions` → Load
-unpacked, then open youtube.com — Shorts shelves disappear, watch pages get the
-Quick actions row, and the feed gets a per-video list.
+Load `packages/extensions/browsers/typescript/dist/v3` via `chrome://extensions`
+→ Load unpacked, then open youtube.com — Shorts shelves disappear, watch pages
+get the Quick actions row, and the feed gets a per-video list.
 
 ## Install scripts
 

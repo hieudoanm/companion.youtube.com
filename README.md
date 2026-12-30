@@ -31,19 +31,6 @@ hides Shorts everywhere and adds quick actions on watch pages and the feed.
 - Everything runs locally in the content script — no accounts, no telemetry, no
   data leaving the browser.
 
-## Repository layout
-
-```text
-youtube.com/
-├── packages/
-│   ├── extensions/
-│   │   └── browsers/  # Browser extension (MV2 + MV3) — content script + widget
-│   └── landing/       # Next.js static site — home, /downloads → GitHub Pages
-├── assets/            # branding SVGs + generated PNGs + demo media
-├── docs/              # product spec (numbered chapters)
-└── scripts/           # install.sh / install-local.sh for the extension
-```
-
 ## Getting started
 
 ```bash
@@ -63,17 +50,6 @@ get the Quick actions row, and the feed gets a per-video list.
 ./scripts/install.sh [--chrome|--firefox|--legacy|--all] [DEST]        # release artifacts
 ./scripts/install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]  # build from this checkout
 ```
-
-## Validation
-
-```bash
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
-```
-
-Per-package conventions live in each package's `AGENTS.md`.
 
 ## License
 

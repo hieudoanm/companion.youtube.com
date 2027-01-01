@@ -1,7 +1,8 @@
 # packages/extensions — YouTube Companion browser extension
 
-`@youtube/browser` — browser extension for youtube.com that hides Shorts
-everywhere and adds watch-page/feed quick actions. TypeScript, MV3 (Chromium)
+`@companion.youtube.com/browser` — browser extension for youtube.com that hides
+Shorts everywhere and adds watch-page/feed quick actions. TypeScript, MV3
+(Chromium)
 
 - V2 (Firefox) from one source, webpack dual build, vitest. See
   `browsers/AGENTS.md` for details.

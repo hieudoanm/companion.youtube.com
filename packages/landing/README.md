@@ -1,4 +1,4 @@
-# @youtube/landing
+# @companion.youtube.com/landing
 
 Static landing site for
 [youtube.com](https://hieudoanm.github.io/companion.youtube.com/) — promotes the

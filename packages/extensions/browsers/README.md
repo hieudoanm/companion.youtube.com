@@ -1,4 +1,4 @@
-# @youtube/browser
+# @companion.youtube.com/browser
 
 YouTube Companion browser extension — hides Shorts everywhere on youtube.com
 and adds quick actions on watch pages and the feed (playlist-param cleanup,

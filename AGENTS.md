@@ -1,8 +1,8 @@
 # AGENTS.md — companion.youtube.com
 
-Browser extension for YouTube — hides Shorts everywhere and adds quick
-actions on watch pages and the feed (playlist-param cleanup, Not interested,
-Save to Watch Later).
+Browser extension for YouTube — hides Shorts everywhere and adds quick actions
+on watch pages and the feed (playlist-param cleanup, Not interested, Save to
+Watch Later).
 
 ## Structure
 
@@ -21,17 +21,17 @@ companion.youtube.com/
 
 ```bash
 pnpm install
-pnpm --filter @youtube/browser build    # extension → dist/v2 + dist/v3
-pnpm --filter @youtube/browser package  # also produces download/*.zip + *.xpi + *.crx
+pnpm --filter @companion.youtube.com/browser build    # extension → dist/v2 + dist/v3
+pnpm --filter @companion.youtube.com/browser package  # also produces download/*.zip + *.xpi + *.crx
 ```
 
 ## Conventions
 
 - pnpm 12 + Node 26, Turborepo; Husky + commitlint (Conventional Commits).
 - Extension host permissions stay scoped to `youtube.com` / `*.youtube.com`.
-- Release asset names `youtube-companion-v{2,3}.{zip,xpi,crx}` are a contract shared
-  by the extension Makefile, `scripts/install*.sh`, and the landing downloads
-  page.
+- Release asset names `youtube-companion-v{2,3}.{zip,xpi,crx}` are a contract
+  shared by the extension Makefile, `scripts/install*.sh`, and the landing
+  downloads page.
 - Per-package conventions live in each package's `AGENTS.md`.
 
 ## Validation

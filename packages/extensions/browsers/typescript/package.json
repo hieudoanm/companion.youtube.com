@@ -1,5 +1,5 @@
 {
-  "name": "@youtube/browser",
+  "name": "@companion.youtube.com/browser",
   "version": "0.0.1",
   "private": true,
   "description": "YouTube Companion browser extension - hides Shorts everywhere and adds watch-page quick actions (playlist-param cleanup, Not interested, Save to Watch Later).",

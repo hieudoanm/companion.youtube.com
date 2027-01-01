@@ -35,9 +35,9 @@ hides Shorts everywhere and adds quick actions on watch pages and the feed.
 
 ```bash
 pnpm install
-pnpm --filter @youtube/browser build    # extension → dist/v2 + dist/v3
-pnpm --filter @youtube/browser package  # also produces download/*.zip + *.xpi + *.crx
-pnpm --filter @youtube/landing dev      # landing site on :3000
+pnpm --filter @companion.youtube.com/browser build    # extension → dist/v2 + dist/v3
+pnpm --filter @companion.youtube.com/browser package  # also produces download/*.zip + *.xpi + *.crx
+pnpm --filter @companion.youtube.com/landing dev      # landing site on :3000
 ```
 
 Load `packages/extensions/browsers/typescript/dist/v3` via `chrome://extensions`

@@ -1,5 +1,5 @@
 {
-  "name": "@youtube/workspace",
+  "name": "@companion.youtube.com/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "YouTube tools: browser extension hiding Shorts and adding watch-page quick actions",
@@ -15,11 +15,11 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
-    "extension:build": "pnpm --filter @youtube/browser build",
-    "extension:package": "pnpm --filter @youtube/browser package",
+    "extension:build": "pnpm --filter @companion.youtube.com/browser build",
+    "extension:package": "pnpm --filter @companion.youtube.com/browser package",
     "prepare": "husky || true",
-    "landing:build": "pnpm --filter @youtube/landing build",
-    "landing:dev": "pnpm --filter @youtube/landing dev"
+    "landing:build": "pnpm --filter @companion.youtube.com/landing build",
+    "landing:dev": "pnpm --filter @companion.youtube.com/landing dev"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
